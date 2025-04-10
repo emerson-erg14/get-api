@@ -1,0 +1,34 @@
+trigger:
+  branches:
+    include:
+      - azure-pipelines
+      - development
+
+pool:
+  vmImage: windows-latest
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '20.x'
+  displayName: 'Install Node.js'
+
+- script: npm install -g @angular/cli
+  displayName: 'Install Angular CLI'
+
+- script: npm install
+  displayName: 'Restore Dependencies'
+
+- script: npx cypress verify
+  displayName: 'Verify Cypress installation'
+
+- script: npx cypress run
+  displayName: 'Run Cypress tests'
+
+- task: PublishTestResults@2
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**/cypress/results/*.xml'
+    searchFolder: '$(Build.SourcesDirectory)'
+  displayName: 'Publish Cypress test results'
