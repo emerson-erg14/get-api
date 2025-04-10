@@ -15,12 +15,16 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+import './apiProdutosCommands'
+import './apiAgreementCommands'
+import './apiMarginCommands'
+import './apiAddressCommands'
+import './apiJ17Commands'
+import './apiQiCommands'
+import './apiUnicoCheckCommands'
+import './apiGeneralCommands'
+import './databaseCommands'
+import '@bahmutov/cy-api/support'
 
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
-require('cypress-xpath')
-
-Cypress.on('uncaught:exception', (err, runnable) => {
-    // returning false here prevents Cypress from failing the test
-    return false
-})

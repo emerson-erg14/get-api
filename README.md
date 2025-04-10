@@ -1,250 +1,439 @@
-## Créditos
-  
-Este template foi criado em apoio com a colaboradora Base2 Laedy Cecília e Saymon Oliveira.
-Dúvidas estamos à disposição. Bons estudos.
+## 🚀 Cypress 4 test automation api 🚀
+
+[![Badge ServeRest](https://img.shields.io/badge/API-ServeRest-green)](https://github.com/PauloGoncalvesBH/ServeRest/)
+[![Cypress.io](https://img.shields.io/badge/tested%20with-Cypress-04C38E.svg)](https://www.cypress.io/)
+
+Projeto para estudo e definição de uma arquitetura base para testes automatizados de API Rest com [Cypress](https://www.cypress.io/).
 
 
-## Arquitetura do Projeto - Cypress
-
-- Interpretador Js - [Node.js - 12.16.1](https://nodejs.org/en/)
-
-- Ambiente de desenvolvimento - [Visual Studio Code](https://code.visualstudio.com)
-
-- Linguagem de desenvolvimento - [JavaScript](https://www.javascript.com)
-
-- Ferramenta de testes automatizados - [Cypress - 4.5](http://cypress.io)
-
-- Relatório de teste on-line -[Cypress Dashboard](https://dashboard.cypress.io/)
-
-- Relatório de teste - [Mochawesome - 6.1.1](https://www.npmjs.com/package/mochawesome)
-
-  
-## Executar o projeto
-
- 1. Install Node JS 
- 2. Install NPM 
- 3. Instalar Cypress 4.5 (npm install cypress@4.5)
- 4. Install VSCode
-
-Abrir o VSCode com o projeto e no terminal digitar o comando:
-
-    npm install
-
-    npm install mysql
-
-    npx cypress open
-
-O cypress abrirá com todas as specs (arquivos de testes) do projeto:
-
-![enter image description here](https://i.imgur.com/DyquSNU.png)
-
-Clique no spec que deseje executar os testes e os mesmos serão executados:
-
-![enter image description here](https://i.imgur.com/ALrkj3y.png)
-
-Permaneça com a tela aberta do spec que esteja codando e quando você salvar o arquivo no VSCode (ctrl+ s), os testes serão reexecutados automaticamente.
+### ✨ Instalação e uso da arquitetura
+-----------------------
+- Instale o [Node.js](https://nodejs.org/en/download/);
+- Baixe este repositório ou faça um git clone;
+- Abra o diretório do projeto e execute o comando:
+    - `npm install`
+- Para abrir a interface de execução do Cypress, execute no diretório do projeto:
+    - `npx cypress open`
+- Próximo passo é configurar/instalar a API ServeRest na sua máquina;
 
 
-## Arquitetura:
-
-  
-
-Agora que instalamos o cypress vamos ver sobre a arquitetura padrão composta por:
-
- -  `Fixture:` Local onde fica os atributos, ou seja, os dados (ex. nome, descrição, etc), podem ser usados arquivos como json, txt.
--  `Support:` Local onde fica as  `pages`  e `locators` que estarão no mesmo arquivo e também o `index` (configurações por exemplo de import);
--  `Screenshots:` Local onde são salvas as imagens capturadas quando o teste é falho;
--  `Vídeos:` Local onde são salvas vídeos dos testes executados.
-
-***Observação:*** A arquitetura adotada pela Base2 é composta por:
-
-`integration`, `support`, `report`, `screenshots` e `vídeos`, para facilitar o desenvolvimento e manutenção não vamos adotar o uso de `fixtures` e em `support` não utilizaremos o `_locators_` e `_commands_`, ficando composto por `page`(pageObject).
-
-  
-
-## Testes Funcionais:
-Configurando cypress.json:
-
-No cypress.json iremos inserir a url que iremos utilizar, por exemplo:
+### ✨  Instalação API ServeRest
+-----------------------
+- A nossa API alvo deste projeto é a ServeRest localmente, para utiliza-la execute a aplicação [via npm](https://www.npmjs.com/package/serverest) ou [via Docker](https://hub.docker.com/r/paulogoncalvesbh/serverest/). 
+- Para mais detalhes visite o [repositório oficial do ServeRest](https://github.com/ServeRest/ServeRest).
 
 
-    {
-     "url":"http://blackmirror.crowdtest.me.s3-website-us-east-1.amazonaws.com/"
-    }
+### ⚙️ Arquitetura do projeto
+-----------------------
 
- Observação: Aqui também podemos inserir no cypress.json, informações como usuário e senha.
+```
+cypress4testautomationapi/
+  ├─  cypress/
+  │        │
+  │        ├── fixtures/
+  │        │   ├── *.json
+  │        │   ├── *.csv       
+  │        │   └── *.png
+  │        │
+  │        ├── integration/
+  │        │   ├── <categoria>/
+  │        │   │   └── <categoria>Tests.spec.js
+  │        │   └── <categoria2>/
+  │        │       └── <categoria2>Tests.spec.js
+  │        │
+  │        ├── plugins/
+  │        │   └── index.js
+  │        │
+  │        ├── reports/
+  │        │   └── mocha/
+  │        │         └── mochafiles (*.json, *html)
+  │        │
+  │        ├── support/
+  │        │   ├── databaseCommands.js
+  │        │   ├── apiGeneralCommands.js
+  │        │   ├── api<Categoria>Commands.js
+  │        │   ├── api<Categoria2>Commands.js
+  │        │   └── index.js
+  │        │  
+  │        └── videos/
+  │ 
+  ├── environmentsConfig/
+  ├── node_modules/
+  ├── cypress.json
+  ├── package-lock.json
+  ├── package.json
+  └── README.md
+```
 
-- Criando page:
+---------------------------------------
+## 🔍 Camadas da arquitetura
 
-![enter image description here](https://i.imgur.com/68YpABf.png)
+ - **fixtures:** arquivos para massa de dados estática para os testes (csv, png, xlsx, txt);
+ - **integration:** arquivos de testes separados em categorias/módulos da API para facilitar a organização. Extensão *.spec.js;
+ - **plugins:** plugins que são utilizados na solução ficam dentro do arquivo "plugins/index.js";
+ -  **reports:** diretório com o relatório de execução dos testes usando Mocha Awesome;
+ - **support:** camada com comandos Cypress customizados e sobrescritas globais:
+    - Mapeamento das requisições (headers, requestservice, parametros [body, path, queryString]) para reuso em diferentes testes.
+    - Arquivo para comandos de select/insert em banco de dados.
+    - Arquivo index.js responsável de receber as importações dos comandos Cypress;
+ - **videos:** geração opcional de videos das execução dos testes;
+ - **environmentsConfig:** diretório com os arquivos de configuração por ambiente;
+ - **node_modules:** arquivos ou diretórios que podem ser carregados pelo Node.js;
+ - **cypress.json:** arquivo de configuração do Cypress;
+ - **package-lock.json:** gerado automaticamente com as instalações e atualizações de pacotes;
 
-- Criando Integration (testes):
 
-![enter image description here](https://i.imgur.com/VaT5W2I.png)
+### 💡 Features
+-----------------------
+<details><summary><i>Requests como commands</i></summary>
+Cada endpoint é mapeado com a sua estrutura (headers, parâmetros, método, endpoint, cookies) no Cypress commands para focarmos em reuso. Os arquivos de mapeamento de requisições podem ser feitos por módulo/categoria.
+Exemplo:
 
-- Criando Teste com DataDriven, exemplo:
+![Exemplo requisição](https://i.imgur.com/ctY5Zkv.png)
 
-![enter image description here](https://i.imgur.com/haFHU1d.png)
+No exemplo vemos o mapeamento do endpoint Produtos para ser usado por todos os testes de API que desejam utiliza-lo.
+Para criar um teste com esta requisição basta utilizar o command referente e passar o(s) parametro(s):
 
-  
-
-    const senhas = [1234, 1235, 8965]
-     senhas.forEach(senha=>{
-     it(`RealizarLoginInvalido - DataDriven ${senha}`, function(){
-     ***Insere ações aqui****
+```js
+    it('Produtos - Buscar Produto Inexistente', ()=>{
+        cy.getProdutos('nome=9dj9128dh12h89')
+            .then(response =>{
+            expect(response.status).to.equal(200)
+            expect(response.body.quantidade).to.equal(0)
+        })
     })
-    )}
+```
 
-> Observação: Ao usar dataDriven não posso usar função =>(assync)
+</details>
 
-  
+<details><summary><i>Testes isolados e e2e</i></summary>
+Testes de requisição de maneira isolada para validar parâmetros válidos, inválidos, status code estão presentes nesta arquitetura:
 
-- Exemplos de Validações (Asserts):
+```js
+    it('Produtos - Excluir Produto Inexistente',()=>{
 
-  
+        cy.deleteProdutos("xxx", true)
+            .then(response =>{
+                expect(response.status).to.equal(200)
+                expect(response.body.message).to.eq("Nenhum registro excluído")
+            })            
+    })
+```
 
-![validacoes](https://i.imgur.com/ZmmcFXp.png)
+Testes de múltiplas requisições (e2e) podem ser feitos com esta arquitetura, veja exemplo de um teste para Deletar um Produto (produto é criado durante o teste):
 
-![Validacoes](https://i.imgur.com/cMC6qEr.png)
+```js
+it('Produtos - Excluir Produto Existente',()=>{
 
-![validacoes](https://i.imgur.com/BasbOAF.png)
+    const produto ={
+        nome: faker.random.uuid(),
+        preco: faker.random.number(),
+        descricao: "Mouse bom",
+        quantidade: "5"
+        }
 
-  
+    cy.postProdutos(produto)
+        .then(response =>{
+        expect(response.status).to.equal(201)
+        expect(response.body.message).to.equal("Cadastro realizado com sucesso")
+        let _id = response.body._id
 
-## Configurando Mochawesome:
+            cy.deleteProdutos(_id, true)
+                .then(respDelete =>{
+                    expect(respDelete.status).to.equal(200)
+                    expect(respDelete.body.message).to.eq("Registro excluído com sucesso")
+                })   
 
-No terminal:
+                cy.getProdutos('_id='+_id)
+                .then(respGet =>{
+                    expect(respGet.status).to.equal(200)
+                    expect(respGet.body.quantidade).to.equal(0)
+                })              
+            })
+    })
+```
+</details>
 
-    npm install mocha --save-dev
-    
-    npm install cypress-multi-reporters --save-dev
-    
-    npm install mochawesome --save-dev
-    
-    npm install mochawesome-merge --save-dev
-    
-    npm install mochawesome-report-generator --save-dev
+<details><summary><i>Testes de exceção de status code (4xx e 5xx)</i></summary>
 
-No cypress.json:
+Para testes de exceção de status code (client side [4xx] or server side [5xx]) precisamos incluir um parâmetro [failOnStatusCode](https://docs.cypress.io/api/commands/request.html#Arguments) na requisição com valor false.
 
+Vide exemplo de mapeamento de requisição:
 
-    "reporter": "cypress-multi-reporters",
-     "reporterOptions": {
-     "reporterEnabled": "mochawesome",
-    "mochawesomeReporterOptions": {
-     "reportDir": "cypress/reports/mocha",
-    "quite": true,
-     "overwrite": false,
-     "html": true,
-     "json": true
-     }
-     }
+```js
+Cypress.Commands.add('deleteProdutos', (productId, failStatusCode) =>{
+    cy.api({
+        method: 'DELETE',
+        url: '/produtos/'+productId,
+        headers: {  Authorization : localStorage.getItem('token') },
+        failOnStatusCode: failStatusCode
+    })
+})
+```
 
- No scripts do package.json:
+Vide exemplo de teste "forçando" um erro para validar o statuscode e response body:
 
-     "scripts": {
-     "open": "cypress open",
-     "cy": "cypress run",
-     "clean:reports": "rmdir /S /Q cypress\\reports && mkdir cypress\\reports && mkdir cypress\\reports\\mochareports",
-     "pretest": "npm run clean:reports",
-     "combine-reports": "mochawesome-merge cypress/reports/mocha/*.json >cypress/reports/mochareports/report.json",
-     "generate-report": "marge cypress/reports/mochareports/report.json -f report -o cypress/reports/mochareports",
-     "posttest": "npm run combine-reports && npm run generate-report",
-     "test" : "npm run scripts || npm run posttest"
-     }
+```js
+    it('Produtos - Excluir Produto token expirado',()=>{
+        localStorage.setItem('token', "token erradinho")
 
-  
+        cy.deleteProdutos("xxx", false)
+            .then(response =>{
+                expect(response.status).to.equal(401)
+                expect(response.body.message).to.eq("Token de acesso ausente, inválido, expirado ou usuário do token não existe mais")
+            })            
+    })
+```
 
-Se desejar usar o Dashboard do Cypress utilize o tópico abaixo:
+</details>
 
-  
+<details><summary><i>Mock de dados</i></summary>
 
-## Criando Dashboard cypress do projeto:
+[Biblioteca Faker](https://github.com/marak/Faker.js/) para mock de dados. 
+Vide [exemplos de dados](https://github.com/marak/Faker.js/#api-methods) que podem ser mascarados.
 
-Execute o comando:
-`npm run open`
+</details>
 
- Ao abrir o Cypress entre no menu:
-  `Runs`-> `Set up project to record`
+<details><summary><i>Data Driven Testing</i></summary>
 
-Verifique se o seu Id foi adicionado no cypress.json, por exemplo:
-  `"projectId": "pm3i8p"`
+A arte de reaproveitar o mesmo teste com o mesmo fluxo e asserção variando somente a massa de teste proveniente de dados estáticos ou arquivos (*.csv, *.json, *.xlsx), chamamos de Data Driven Testing ([leia mais sobre](https://medium.com/@saymowan/data-driven-testing-ddt-e-o-reaproveitamento-dos-testes-automatizados-8c8d67cc211c)), na arquitetura temos o uso de um arquivo json (JArray) para a massa de testes:
 
-E no package.json insira o run do seu dashboard gerado pelo cypress, por exemplo:
-`"dashtest": "cypress run --record --key 84322b27-aa11-4a50-849f-81333fa491eb"`
-
-Agora para executar o teste gerando relatório no dashboard, basta inserir o comando
-  `npm run dashtest`
-
-  
-  
-
-## Configurando CD/CI - Pipeline (GitLab):
-
-GitlabCI está configurado para o projeto e também uma organização no Dashboard Cypress foi feita.
-Foi usado um arquivo yml no gitlab-ci.
-
-Badge:  ![pipeline](https://gitlab.com/templates-automacao-base2/cypresswebtemplate/badges/master/pipeline.svg)
-
- 
-![pipeline codigo](https://i.imgur.com/ThMD4U5.png)
-
-
-
-
-## Criando um novo projeto Cypress (Mac OS)
-
-**Preparando o ambiente:**
-
-Crie uma pasta para o projeto, ex: `ProjetoCy`
- 
-No cmd para esta pasta insira o comando:
- `mkdir projeto`
-
-Abra a Pasta criada:
- `cd projeto`
-
-  Nesta pasta criada dê o comando:
-  `npm init -y`
-
-![criando projeto](https://i.imgur.com/hcSI6W7.png)
-
-  
-
-### Para Instalar o cypress: 
-  `npm install cypress@3`
-
- Irá adicionar o package-lock.json e o node_modules ao projeto.
-
-![instalando cypress](https://i.imgur.com/fE3d3pj.png)
-
-  
-
-E agora vamos abrir o projeto pela primeira vez:
- `npx open cypress`
-
-Irá abrir o cypress e inserir a pasta cypress no projeto com a arquitetura padrao e exemplos, como também o cypress.json:
-
-Para executar os testes direto no terminal utilizamos:
-  `npx cypress run`
-
-  
-
-### Configurando o package.json
-Para executar os testes posteriormente vamos configurar o json, adicionando o seguinte:
-
-    "scripts": {
-    "open": "cypress open",
-    "cy": "cypress run"
+```json
+[
+    {
+        "nome": "Mouse Gamer Adamantiun Shinigami Usb",
+        "preco": 98,
+        "descricao": "Mouses para Jogos",
+        "quantidade": 12
+    },
+    {
+        "nome": "Monitor Gamer AOC Agon 32'' Curvo 165Hz",
+        "preco": 269,
+        "descricao": "Monitores Gamer",
+        "quantidade": 45
+    },
+    {
+        "nome": "Kit 3 Roteadores Gigabit Wifi TP-Link Rede Mesh AC1200",
+        "preco": 189,
+        "descricao": "Dispositivos de Conexão em Rede",
+        "quantidade": 78
     }
+]
+```
 
-![configurando package](https://i.imgur.com/vBEvOdK.png)
+O mesmo teste é criado N vezes através do arquivo json:
 
-- Para executar no cypress;
-  `npm run open`
+```js
+const produtos = require('../../fixtures/Produtos/produtosList.json')
+const faker = require('faker')
+
+  //JArray (produtoList.json) com cada objeto a ser cadastrado
+  produtos.forEach(produto => {
+  it('Produtos - Cadastrar Produto DDT',()=>{
+
+      let expectedStatusCode = 201;
+      let expectedSuccessMessage = "Cadastro realizado com sucesso";
+
+      const produtoTestData ={
+          "nome": produto.nome + "-" + faker.random.number(),
+          "preco": produto.preco,
+          "descricao": produto.descricao,
+          "quantidade": produto.quantidade
+        }
+
+      cy.postProdutos(produtoTestData)
+          .then(response =>{
+          expect(response.status).to.equal(expectedStatusCode)
+          expect(response.body.message).to.equal(expectedSuccessMessage)            
+      })
+  })
+})
+```
 
 
-![abrindo cypress](https://i.imgur.com/Mdig0he.png)
+</details>
 
- - Para executar no terminal;
- `npm run cy`
+<details><summary><i>Mocha report customizado</i></summary>
+
+Em desenvolvimento
+
+</details>
+
+<details><summary><i>Chai: asserção status code e response body</i></summary>
+
+Podemos validar de diversas formas os dados retornados no response (body, cookies, headers, status code), vide exemplos que podem ser aplicados: [clique aqui](https://docs.cypress.io/guides/references/assertions.html#BDD-Assertions).
+
+Exemplo de assertiva de status code e parâmetro "message" do response body com o método "to.equal":
+
+```js
+    expect(response.status).to.equal(expectedStatusCode)
+    expect(response.body.message).to.equal(expectedSuccessMessage)            
+```
+
+</details>
+
+
+<details><summary><i>Orquestração de métodos</i></summary>
+
+A organização dos métodos que devem ser executados antes ou depois dos testes ou bateria pode ser feito através de méetodos nativos do Cypress, [clique aqui para detalhes](https://docs.cypress.io/guides/core-concepts/writing-and-organizing-tests.html#Hooks).
+
+Um exemplo comum para testes de API é a geração de token de acesso a cada teste, veja exemplo abaixo do método que é executado antes de cada teste para garantir o acesso dos recursos com o token correto:
+
+```js
+    beforeEach(() => {
+        cy.generateTokenAsAdmin()
+    })
+```
+
+Neste caso, o Token é gerado como admin e usamos a Request as Command (../support/apiGeneralCommands.js), veja a requisição mapeada e já enviando o token para o storage para ser usado por todos os testes no header:
+
+```js
+Cypress.Commands.add('generateTokenAsAdmin', () =>{
+    cy.api({
+        method: 'POST',
+        url: '/login',
+        body: {
+            "email": "fulano@qa.com",
+            "password": "teste"
+          }
+    })
+    .then(response =>{
+        expect(response.status).to.eql(200)
+        localStorage.setItem('token', response.body.authorization)
+        expect(localStorage.getItem('token')).not.null
+        cy.log(localStorage.getItem('token'))
+    })      
+})
+```
+
+</details>
+
+
+<details><summary><i>Arquivo de configuração</i></summary>
+
+Recurso nativo do Cypress através do arquivo cypress.json. [Vide documentação oficial](https://docs.cypress.io/guides/references/configuration.html#Options).
+</details>
+
+<details><summary><i>Variáveis globais por ambiente</i></summary>
+
+Para modificar suas variáveis globais por ambiente temos uma pasta criada "cypress/environmentsConfig" com dois possíveis ambientes "Prod" e "Qa" representados pelos arquivos exampleProd.json e exampleQa.json respectivamente.
+
+Foi feita a inclusão de um plugin (/cypress/plugins/index.js) através do método "getConfigurationByFile()" onde podemos alterar o ambiente ao executar pela linha de comando incluindo qual ambiente se deseja:
+
+```
+npx cypress run --env configfile=exampleProd
+```
+
+</details>
+
+
+<details><summary><i>Geração e uso de token</i></summary>
+
+Vide feature "Orquestração de métodos" para entender como o Token é gerado/orquestrado. Para o uso basta incluir o header na Request as Command e incluir o item do localStorage "token":
+
+```js
+Cypress.Commands.add('postProdutos', bodyJson =>{
+    cy.api({
+        method: 'POST',
+        url: '/produtos',
+        body: bodyJson,
+        headers: {  Authorization : localStorage.getItem('token') }})
+})
+```
+
+</details>
+
+<details><summary><i>Parametros via Json, QueryString e Path</i></summary>
+
+### Path
+
+Exemplo de uso de parâmetro Path com a requisição Delete Produtos:
+
+![Delete Produtos ServeRest](https://i.imgur.com/yQVpCwt.png)
+
+Ao mapear a requisição (Request as Command) incluímos o parâmetro junto ao request service (parâmetro url):
+
+```js
+Cypress.Commands.add('deleteProdutos', (productId, failStatusCode) =>{
+    cy.api({
+        method: 'DELETE',
+        url: '/produtos/'+productId,
+        headers: {  Authorization : localStorage.getItem('token') },
+        failOnStatusCode: failStatusCode
+    })
+})
+
+```
+
+### QueryString
+
+Exemplo de uso de parâmetro QueryString com a requisição Get Produtos:
+
+![Get Produtos ServeRest](https://i.imgur.com/0x8pzuC.png)
+
+Ao mapear a requisição (Request as Command) incluímos o parâmetro junto ao request service (parâmetro url) devendo ser informado quais parâmetros concatenados na camada de testes (integration):
+
+```js
+Cypress.Commands.add('getProdutos', queryString =>{
+    cy.api({
+        method: 'GET',
+        url: '/produtos?'+ queryString})
+})
+```
+
+Este recurso ainda está em pesquisa para ser otimizado.
+
+### Json
+
+Exemplo de uso de parâmetro Json com a requisição Post Produtos:
+
+![Post Produtos ServeRest](https://i.imgur.com/jNS8H3t.png)
+
+Neste caso temos um json de envio, com os seguintes parâmetros:
+
+```json
+{
+  "nome": "nome",
+  "preco": "1",
+  "descricao": "descricao",
+  "quantidade": "1"
+}
+```
+
+Ao mapear a requisição (Request as Command) incluímos o parâmetro "body" com nossa estrutura de json "jsonBody". Nossos dados virão da camada de testes (integration):
+
+```js
+Cypress.Commands.add('postProdutos', jsonBody =>{
+    cy.api({
+        method: 'POST',
+        url: '/produtos',
+        body: jsonBody,
+        headers: {  Authorization : localStorage.getItem('token') }}) // header de autenticação
+})
+```
+
+Camada de teste com o envio dos dados no teste, video a constante "produto" com os dados mockados:
+
+```js
+    it('Produtos - Cadastrar Produto',()=>{
+
+        const produto ={
+            "nome": faker.random.uuid(),
+            "preco": faker.random.number(),
+            "descricao": "Mouse bom",
+            "quantidade": "5"
+          }
+
+        cy.postProdutos(produto)
+            .then(response =>{
+            expect(response.status).to.equal(201)
+            expect(response.body.message).to.equal("Cadastro realizado com sucesso")            
+        })
+    })
+})
+```
+
+</details>
+
+
+
