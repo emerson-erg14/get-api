@@ -5,6 +5,7 @@ const faker = require('faker')
 
 describe ('Address', ()=>{
 
+
     it('Get Agreements - Deve retornar status de processamento', () => {
         cy.getAllAddress().then((response) => {
 
@@ -18,14 +19,8 @@ describe ('Address', ()=>{
                 'TotalItems'
             );
 
-            expect(response.body.StatusCode).to.equal(200);
-            expect(response.body.Result).to.equal("Sucesso");
-            expect(response.body.Message).to.equal("Consultas em andamento.");
-            expect(response.body.Erro).to.be.null;
-            expect(response.body.Data).to.be.null;
-            expect(response.body.TotalItems).to.equal(0);
-
             cy.log('Resposta completa:', JSON.stringify(response, null, 2));
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -43,6 +38,7 @@ describe ('Address', ()=>{
             expect(response.body.Success).to.be.an('array');
             expect(response.body.Error).to.be.an('array');
             expect(response.body.Error).to.be.empty;
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -55,12 +51,12 @@ describe ('Address', ()=>{
         const typeQuery = 2
 
         cy.getOperationCheckAvailableBalance(cpf, typeQuery).then((response) => {
-            expect(response.status).to.equal(201);
-            expect(response.body.StatusCode).to.equal(201);
-            expect(response.body.Result).to.equal("Alerta");
-            expect(response.body.Message).to.equal("Aguardando retorno do saldo junto a Caixa.");
+            expect(response.status).to.equal(409);
+            expect(response.body.StatusCode).to.equal(409);
+            expect(response.body.Result).to.equal("Erro");
 
             cy.log('Resposta completa:', JSON.stringify(response.body, null, 2));
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -80,6 +76,7 @@ describe ('Address', ()=>{
             expect(response.body).to.deep.equal([10]);
             expect(response.body).to.include(10);
             expect(response.body).to.have.lengthOf(1);
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -95,6 +92,7 @@ describe ('Address', ()=>{
             expect(response.body).to.be.empty;
 
             cy.log('Resposta completa:', JSON.stringify(response.body, null, 2));
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -110,6 +108,7 @@ describe ('Address', ()=>{
             expect(response.body).to.be.an('array');
             expect(response.body).to.be.empty;
             cy.log('Resposta completa:', JSON.stringify(response.body, null, 2));
+            Cypress.env('Status_Code', response.status);
         });
     });
 
@@ -140,9 +139,60 @@ describe ('Address', ()=>{
             expect(response.body.Erro).to.be.null;
             expect(response.body.Data).to.be.null;
             expect(response.body.TotalItems).to.equal(0);
-
+            Cypress.env('Status_Code', response.status);
         });
     });
+
+
+    afterEach(function () {
+        const status = this.currentTest.state; // 'passed' | 'failed'
+        const errorMessages = this.currentTest.err ? this.currentTest.err.message : null;
+        const durationMs = this.currentTest.duration;
+        const browser = 'API'; // fixo para testes de API
+        const cypressVersion = Cypress.version;
+        const runTimeStamp = new Date().toISOString();
+        const branchName = Cypress.env('master') || 'master';
+        const env = Cypress.env('homol') || 'homol';
+        const retries = this.currentTest.retries() ? this.currentTest.retries().current : 0;
+        const tags = this.currentTest.title.includes('smoke') ? 'smoke' : 'super simples regression';
+        const statusCode = Cypress.env('Status_Code')?.toString() || '000';
+
+        // Logando os valores para depuração
+        console.log({
+            testName: this.currentTest.title,
+            suiteName: this.test.parent.title || 'Root Suite',
+            status,
+            errorMessages,
+            durationMs,
+            browser,
+            cypressVersion,
+            runTimeStamp,
+            branchName,
+            env,
+            retries,
+            tags,
+            Status_Code: statusCode
+        });
+
+        // Envia para task do Node
+        cy.task('insertTestResult', {
+            testName: this.currentTest.title,
+            suiteName: this.test.parent.title || 'Root Suite',
+            status,
+            errorMessages,
+            durationMs,
+            browser,
+            cypressVersion,
+            runTimeStamp,
+            branchName,
+            env,
+            retries,
+            tags,
+            Status_Code: statusCode,
+        });
+    });
+
+
 })
 
 

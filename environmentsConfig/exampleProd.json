@@ -1,5 +1,5 @@
 {
-  "baseUrl": "BASEURLPRODUCAO",
+  "baseUrl": "https://apisupersimples.azurewebsites.net/swagger/index.html",
   "reporter": "cypress-multi-reporters",
   "reporterOptions": {
     "reporterEnabled": "mochawesome",
