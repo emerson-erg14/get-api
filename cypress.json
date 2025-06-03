@@ -1,13 +1,13 @@
 {
-    "baseUrl": "https://localhost:5001",
+    "baseUrl": "https://apisupersimples.azurewebsites.net",
     "reporter": "cypress-multi-reporters",
     "reporterOptions": {
       "reporterEnabled": "mochawesome",
       "mochawesomeReporterOptions": {
         "reportDir": "cypress/reports/mocha",
         "quite": true,
-        "overwrite": false,
-        "html": false,
+        "overwrite": true,
+        "html": true,
         "json": true
       }
     }
