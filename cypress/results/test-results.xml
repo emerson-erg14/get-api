@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="7.849" tests="3" failures="3">
+  <testsuite name="Root Suite" timestamp="2025-06-10T20:51:53" tests="1" file="cypress\integration\UnicoCheck\UnicoCheckTests.spec.js" time="0.000" failures="1">
+    <testcase name="Post Unico Check - Deve enviar unico check" time="0.000" classname="Post Unico Check - Deve enviar unico check">
+      <failure message="`cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  &gt; 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  &quot;Connection&quot;: &quot;keep-alive&quot;,
+  &quot;user-agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36&quot;,
+  &quot;accept&quot;: &quot;*/*&quot;,
+  &quot;cookie&quot;: &quot;ARRAffinitySameSite=263bcf555751963e59e4cf228998d1ff6f4607ce8e9d81bc2af82ae62d9f97a2; ARRAffinity=263bcf555751963e59e4cf228998d1ff6f4607ce8e9d81bc2af82ae62d9f97a2&quot;,
+  &quot;accept-encoding&quot;: &quot;gzip, deflate&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: 48
+}
+Body: {&quot;login&quot;:&quot;suporte.ti&quot;,&quot;password&quot;:&quot;Sup0rt3@2025&quot;}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  &quot;content-length&quot;: &quot;198&quot;,
+  &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+  &quot;date&quot;: &quot;Tue, 10 Jun 2025 20:51:53 GMT&quot;,
+  &quot;server&quot;: &quot;Microsoft-IIS/10.0&quot;,
+  &quot;strict-transport-security&quot;: &quot;max-age=2592000&quot;,
+  &quot;request-context&quot;: &quot;appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba&quot;,
+  &quot;x-powered-by&quot;: &quot;ASP.NET&quot;
+}
+Body: {
+  &quot;authenticated&quot;: false,
+  &quot;access_token&quot;: null,
+  &quot;token_type&quot;: null,
+  &quot;expires_in&quot;: 0,
+  &quot;message&quot;: &quot;Usuário e/ou senha incorretos ou usuário inativo!&quot;,
+  &quot;token_bearer&quot;: null,
+  &quot;jwt_token&quot;: null,
+  &quot;refresh_token&quot;: null
+}
+
+
+https://on.cypress.io/request" type="CypressError"><![CDATA[CypressError: `cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  > 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  "Connection": "keep-alive",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36",
+  "accept": "*/*",
+  "cookie": "ARRAffinitySameSite=263bcf555751963e59e4cf228998d1ff6f4607ce8e9d81bc2af82ae62d9f97a2; ARRAffinity=263bcf555751963e59e4cf228998d1ff6f4607ce8e9d81bc2af82ae62d9f97a2",
+  "accept-encoding": "gzip, deflate",
+  "content-type": "application/json",
+  "content-length": 48
+}
+Body: {"login":"suporte.ti","password":"Sup0rt3@2025"}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  "content-length": "198",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 10 Jun 2025 20:51:53 GMT",
+  "server": "Microsoft-IIS/10.0",
+  "strict-transport-security": "max-age=2592000",
+  "request-context": "appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba",
+  "x-powered-by": "ASP.NET"
+}
+Body: {
+  "authenticated": false,
+  "access_token": null,
+  "token_type": null,
+  "expires_in": 0,
+  "message": "Usuário e/ou senha incorretos ou usuário inativo!",
+  "token_bearer": null,
+  "jwt_token": null,
+  "refresh_token": null
+}
+
+
+https://on.cypress.io/request
+    at https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:158953:21
+    at tryCatcher (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:10584:23)
+    at Promise._settlePromiseFromHandler (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8519:31)
+    at Promise._settlePromise (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8576:18)
+    at Promise._settlePromise0 (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8621:10)
+    at Promise._settlePromises (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8701:18)
+    at _drainQueueStep (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5291:12)
+    at _drainQueue (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5284:9)
+    at Async.../../node_modules/bluebird/js/release/async.js.Async._drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5300:5)
+    at Async.drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5170:14)
+From Your Spec Code:
+    at Context.eval (https://apisupersimples.azurewebsites.net/__cypress/tests?p=cypress\support\index.js:752:6)]]></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Unico Check" timestamp="2025-06-10T20:51:55" tests="2" time="5.263" failures="2">
+    <testcase name="Unico Check Post Unico Check - Deve enviar as analises" time="0.000" classname="Post Unico Check - Deve enviar as analises">
+      <failure message="`cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  &gt; 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  &quot;Connection&quot;: &quot;keep-alive&quot;,
+  &quot;user-agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36&quot;,
+  &quot;accept&quot;: &quot;*/*&quot;,
+  &quot;cookie&quot;: &quot;ARRAffinitySameSite=f3fa9d65bbfa688d29a1a91ccdec91ae26ed93dc3155948db01783a752e0543f; ARRAffinity=f3fa9d65bbfa688d29a1a91ccdec91ae26ed93dc3155948db01783a752e0543f&quot;,
+  &quot;accept-encoding&quot;: &quot;gzip, deflate&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: 48
+}
+Body: {&quot;login&quot;:&quot;suporte.ti&quot;,&quot;password&quot;:&quot;Sup0rt3@2025&quot;}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  &quot;content-length&quot;: &quot;198&quot;,
+  &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+  &quot;date&quot;: &quot;Tue, 10 Jun 2025 20:51:56 GMT&quot;,
+  &quot;server&quot;: &quot;Microsoft-IIS/10.0&quot;,
+  &quot;strict-transport-security&quot;: &quot;max-age=2592000&quot;,
+  &quot;request-context&quot;: &quot;appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba&quot;,
+  &quot;x-powered-by&quot;: &quot;ASP.NET&quot;
+}
+Body: {
+  &quot;authenticated&quot;: false,
+  &quot;access_token&quot;: null,
+  &quot;token_type&quot;: null,
+  &quot;expires_in&quot;: 0,
+  &quot;message&quot;: &quot;Usuário e/ou senha incorretos ou usuário inativo!&quot;,
+  &quot;token_bearer&quot;: null,
+  &quot;jwt_token&quot;: null,
+  &quot;refresh_token&quot;: null
+}
+
+
+https://on.cypress.io/request" type="CypressError"><![CDATA[CypressError: `cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  > 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  "Connection": "keep-alive",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36",
+  "accept": "*/*",
+  "cookie": "ARRAffinitySameSite=f3fa9d65bbfa688d29a1a91ccdec91ae26ed93dc3155948db01783a752e0543f; ARRAffinity=f3fa9d65bbfa688d29a1a91ccdec91ae26ed93dc3155948db01783a752e0543f",
+  "accept-encoding": "gzip, deflate",
+  "content-type": "application/json",
+  "content-length": 48
+}
+Body: {"login":"suporte.ti","password":"Sup0rt3@2025"}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  "content-length": "198",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 10 Jun 2025 20:51:56 GMT",
+  "server": "Microsoft-IIS/10.0",
+  "strict-transport-security": "max-age=2592000",
+  "request-context": "appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba",
+  "x-powered-by": "ASP.NET"
+}
+Body: {
+  "authenticated": false,
+  "access_token": null,
+  "token_type": null,
+  "expires_in": 0,
+  "message": "Usuário e/ou senha incorretos ou usuário inativo!",
+  "token_bearer": null,
+  "jwt_token": null,
+  "refresh_token": null
+}
+
+
+https://on.cypress.io/request
+    at https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:158953:21
+    at tryCatcher (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:10584:23)
+    at Promise._settlePromiseFromHandler (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8519:31)
+    at Promise._settlePromise (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8576:18)
+    at Promise._settlePromise0 (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8621:10)
+    at Promise._settlePromises (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8701:18)
+    at _drainQueueStep (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5291:12)
+    at _drainQueue (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5284:9)
+    at Async.../../node_modules/bluebird/js/release/async.js.Async._drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5300:5)
+    at Async.drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5170:14)
+From Your Spec Code:
+    at Context.eval (https://apisupersimples.azurewebsites.net/__cypress/tests?p=cypress\support\index.js:752:6)]]></failure>
+    </testcase>
+    <testcase name="Unico Check Post Unico Check - Deve enviar um unico check" time="0.000" classname="Post Unico Check - Deve enviar um unico check">
+      <failure message="`cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  &gt; 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  &quot;Connection&quot;: &quot;keep-alive&quot;,
+  &quot;user-agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36&quot;,
+  &quot;accept&quot;: &quot;*/*&quot;,
+  &quot;cookie&quot;: &quot;ARRAffinitySameSite=8224db19dfec28887342fec0180f593c2cc068a4d54dcb5b607d0ab290de757d; ARRAffinity=8224db19dfec28887342fec0180f593c2cc068a4d54dcb5b607d0ab290de757d&quot;,
+  &quot;accept-encoding&quot;: &quot;gzip, deflate&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: 48
+}
+Body: {&quot;login&quot;:&quot;suporte.ti&quot;,&quot;password&quot;:&quot;Sup0rt3@2025&quot;}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  &quot;content-length&quot;: &quot;198&quot;,
+  &quot;content-type&quot;: &quot;application/json; charset=utf-8&quot;,
+  &quot;date&quot;: &quot;Tue, 10 Jun 2025 20:51:58 GMT&quot;,
+  &quot;server&quot;: &quot;Microsoft-IIS/10.0&quot;,
+  &quot;strict-transport-security&quot;: &quot;max-age=2592000&quot;,
+  &quot;request-context&quot;: &quot;appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba&quot;,
+  &quot;x-powered-by&quot;: &quot;ASP.NET&quot;
+}
+Body: {
+  &quot;authenticated&quot;: false,
+  &quot;access_token&quot;: null,
+  &quot;token_type&quot;: null,
+  &quot;expires_in&quot;: 0,
+  &quot;message&quot;: &quot;Usuário e/ou senha incorretos ou usuário inativo!&quot;,
+  &quot;token_bearer&quot;: null,
+  &quot;jwt_token&quot;: null,
+  &quot;refresh_token&quot;: null
+}
+
+
+https://on.cypress.io/request" type="CypressError"><![CDATA[CypressError: `cy.request()` failed on:
+
+https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+
+The response we received from your web server was:
+
+  > 401: Unauthorized
+
+This was considered a failure because the status code was not `2xx` or `3xx`.
+
+If you do not want status codes to cause failures pass the option: `failOnStatusCode: false`
+
+-----------------------------------------------------------
+
+The request we sent was:
+
+Method: POST
+URL: https://apisupersimples.azurewebsites.net/Api/V1/User/Login?saveLog=false
+Headers: {
+  "Connection": "keep-alive",
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/6.1.0 Chrome/87.0.4280.67 Electron/11.0.2 Safari/537.36",
+  "accept": "*/*",
+  "cookie": "ARRAffinitySameSite=8224db19dfec28887342fec0180f593c2cc068a4d54dcb5b607d0ab290de757d; ARRAffinity=8224db19dfec28887342fec0180f593c2cc068a4d54dcb5b607d0ab290de757d",
+  "accept-encoding": "gzip, deflate",
+  "content-type": "application/json",
+  "content-length": 48
+}
+Body: {"login":"suporte.ti","password":"Sup0rt3@2025"}
+
+-----------------------------------------------------------
+
+The response we got was:
+
+Status: 401 - Unauthorized
+Headers: {
+  "content-length": "198",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 10 Jun 2025 20:51:58 GMT",
+  "server": "Microsoft-IIS/10.0",
+  "strict-transport-security": "max-age=2592000",
+  "request-context": "appId=cid-v1:af5acd7d-1fb8-4b97-9729-5b7b3b1afdba",
+  "x-powered-by": "ASP.NET"
+}
+Body: {
+  "authenticated": false,
+  "access_token": null,
+  "token_type": null,
+  "expires_in": 0,
+  "message": "Usuário e/ou senha incorretos ou usuário inativo!",
+  "token_bearer": null,
+  "jwt_token": null,
+  "refresh_token": null
+}
+
+
+https://on.cypress.io/request
+    at https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:158953:21
+    at tryCatcher (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:10584:23)
+    at Promise._settlePromiseFromHandler (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8519:31)
+    at Promise._settlePromise (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8576:18)
+    at Promise._settlePromise0 (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8621:10)
+    at Promise._settlePromises (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:8701:18)
+    at _drainQueueStep (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5291:12)
+    at _drainQueue (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5284:9)
+    at Async.../../node_modules/bluebird/js/release/async.js.Async._drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5300:5)
+    at Async.drainQueues (https://apisupersimples.azurewebsites.net/__cypress/runner/cypress_runner.js:5170:14)
+From Your Spec Code:
+    at Context.eval (https://apisupersimples.azurewebsites.net/__cypress/tests?p=cypress\support\index.js:752:6)]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

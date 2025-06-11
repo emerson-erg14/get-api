@@ -157,7 +157,7 @@ describe ('Address', ()=>{
         const tags = this.currentTest.title.includes('smoke') ? 'smoke' : 'super simples regression';
         const statusCode = Cypress.env('Status_Code')?.toString() || '000';
 
-        // Logando os valores para depuração
+
         console.log({
             testName: this.currentTest.title,
             suiteName: this.test.parent.title || 'Root Suite',
