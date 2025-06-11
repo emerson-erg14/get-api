@@ -7,7 +7,7 @@ Cypress.Commands.add('generateTokenAsAdmin', () => {
         url: '/Api/V1/User/Login?saveLog=false',
         body: {
             "login": "suporte.ti",
-            "password": "Sup0rt3@2025"
+            "password": "Sup0rt3@2026"
         }
     }).then((response) => {
         expect(response.status).to.eql(200);
