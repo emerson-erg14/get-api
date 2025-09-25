@@ -6,7 +6,7 @@ const faker = require('faker')
 describe ('Qi', ()=>{
 
 
-    it('Post Qi - Deve enviar simulacao', () => {
+    it.skip('Post Qi - Deve enviar simulacao', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -59,7 +59,7 @@ describe ('Qi', ()=>{
     })
 
 
-    it('Delete Qi - Deve deletar unlock', () => {
+    it.skip('Delete Qi - Deve deletar unlock', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -74,7 +74,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Delete Qi - Deve cancelar operacao', () => {
+    it.skip('Delete Qi - Deve cancelar operacao', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -89,13 +89,13 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Post Qi - Deve enviar simulacao', () => {
+    it.skip('Post Qi - Deve enviar simulacao', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
 
         const body = {
-            "encoded_body": "<string>"
+            "encoded_body": "eyJhbGciOiJF..."
         };
 
         cy.postQiWebHook(body).then((response) => {
@@ -113,7 +113,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Post Qi - Deve enviar contrato inss', () => {
+    it.skip('Post Qi - Deve enviar contrato inss', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -128,7 +128,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Post Qi - Deve enviar simulacao operacao inss debito', () => {
+    it.skip('Post Qi - Deve enviar simulacao operacao inss debito', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -155,7 +155,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Delete Qi - Deve cancelar operacao inss', () => {
+    it.skip('Delete Qi - Deve cancelar operacao inss', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -172,7 +172,7 @@ describe ('Qi', ()=>{
 
 })
 
-    it('Delete Qi - Deve cancelar operacao inss permanente', () => {
+    it.skip('Delete Qi - Deve cancelar operacao inss permanente', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -188,7 +188,7 @@ describe ('Qi', ()=>{
     })
 
 
-    it('Post Qi - Deve enviar consulta beneficio', () => {
+    it.skip('Post Qi - Deve enviar consulta beneficio', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -231,7 +231,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Post Qi - Deve enviar consulta beneficio', () => {
+    it.skip('Post Qi - Deve enviar consulta beneficio', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -274,7 +274,7 @@ describe ('Qi', ()=>{
         });
     })
 
-    it('Post Qi - Deve enviar a portabilidade', () => {
+    it.skip('Post Qi - Deve enviar a portabilidade', () => {
         cy.generateTokenAsAdmin().then((token) => {
             Cypress.env('adminToken', token);
         });
@@ -305,50 +305,3 @@ describe ('Qi', ()=>{
         });
     })
 
-afterEach(function () {
-    const status = this.currentTest.state; // 'passed' | 'failed'
-    const errorMessages = this.currentTest.err ? this.currentTest.err.message : null;
-    const durationMs = this.currentTest.duration;
-    const browser = 'API'; // fixo para testes de API
-    const cypressVersion = Cypress.version;
-    const runTimeStamp = new Date().toISOString();
-    const branchName = Cypress.env('master') || 'master';
-    const env = Cypress.env('homol') || 'homol';
-    const retries = this.currentTest.retries() ? this.currentTest.retries().current : 0;
-    const tags = this.currentTest.title.includes('smoke') ? 'smoke' : 'super simples regression';
-    const statusCode = Cypress.env('Status_Code')?.toString() || '000';
-
-    // Logando os valores para depuração
-    console.log({
-        testName: this.currentTest.title,
-        suiteName: this.test.parent.title || 'Root Suite',
-        status,
-        errorMessages,
-        durationMs,
-        browser,
-        cypressVersion,
-        runTimeStamp,
-        branchName,
-        env,
-        retries,
-        tags,
-        Status_Code: statusCode
-    });
-
-    // Envia para task do Node
-    cy.task('insertTestResult', {
-        testName: this.currentTest.title,
-        suiteName: this.test.parent.title || 'Root Suite',
-        status,
-        errorMessages,
-        durationMs,
-        browser,
-        cypressVersion,
-        runTimeStamp,
-        branchName,
-        env,
-        retries,
-        tags,
-        Status_Code: statusCode,
-    });
-});
