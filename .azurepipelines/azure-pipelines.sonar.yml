@@ -1,0 +1,58 @@
+pr:
+  branches:
+    include:
+      - master
+
+pool:
+  vmImage: 'windows-latest'
+
+steps:
+  # --- Checkout do código ---
+  - checkout: self
+    fetchDepth: 0
+
+  # --- Instalar Node.js ---
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: 'Install Node.js'
+
+  - script: npm install -g @angular/cli
+    displayName: 'Install Angular CLI'
+
+  - script: npm install
+    displayName: 'Restore Dependencies'
+
+  # --- Preparar análise Sonar ---
+  - task: SonarCloudPrepare@3
+    inputs:
+      SonarQube: 'SonarCloudConn'
+      organization: 'fintech-do-corban'
+      scannerMode: 'CLI'
+      projectKey: 'fintechdocorban_nemesys_tests'
+      projectName: 'Cypress-Automation'
+
+  # --- Verificação e execução dos testes Cypress ---
+  - script: npx cypress verify
+    displayName: 'Verify Cypress installation'
+
+  - script: npx cypress run
+    displayName: 'Run Cypress tests'
+
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '**/cypress/results/*.xml'
+      searchFolder: '$(Build.SourcesDirectory)'
+    displayName: 'Publish Cypress test results'
+
+  # --- Executar análise Sonar ---
+  - task: SonarCloudAnalyze@3
+    condition: always()
+    inputs:
+      jdkversion: 'JAVA_HOME_21_X64'
+
+  # --- Publicar resultado Sonar ---
+  - task: SonarCloudPublish@3
+    inputs:
+      pollingTimeoutSec: '300'

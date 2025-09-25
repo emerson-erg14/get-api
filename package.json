@@ -11,14 +11,18 @@
     "posttest": "npm run combine-reports && npm run generate-report",
     "combine-reports": "mochawesome-merge cypress/reports/mocha/*.json >cypress/reports/mochareports/report.json",
     "generate-report": "marge cypress/reports/mochareports/report.json -f report -o cypress/reports/mochareports",
-    "test:api": "node scripts/run-tests.js"
+    "test:api": "node scripts/run-tests.js",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run --e2e",
+    "cy:run:api": "cypress run --e2e --spec \"cypress/e2e/api/**/*.cy.*\"",
+    "cy:verify": "cypress verify"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@bahmutov/cy-api": "^1.4.3",
-    "cypress": "^6.1.0",
+    "cypress": "^15.2.0",
     "cypress-multi-reporters": "^1.6.4",
     "mocha": "^8.4.0",
     "mocha-junit-reporter": "^2.2.1",
@@ -27,6 +31,7 @@
     "mochawesome-report-generator": "^5.1.0"
   },
   "dependencies": {
+    "dotenv": "^17.2.2",
     "faker": "^5.4.0",
     "mssql": "^6.4.1",
     "mysql": "^2.18.1"

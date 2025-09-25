@@ -1,9 +1,8 @@
 trigger:
   branches:
     include:
-      - azure-pipelines
-      - development
-
+      - master
+      
 pool:
   vmImage: windows-latest
 

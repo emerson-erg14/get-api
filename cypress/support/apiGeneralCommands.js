@@ -1,13 +1,12 @@
 /// <reference types="Cypress" />
 
-
 Cypress.Commands.add('generateTokenAsAdmin', () => {
     return cy.api({
         method: 'POST',
         url: '/Api/V1/User/Login?saveLog=false',
         body: {
-            "login": "suporte.ti",
-            "password": "Sup0rt3@2026"
+            login: Cypress.env('login'),
+            password: Cypress.env('password')
         }
     }).then((response) => {
         expect(response.status).to.eql(200);
