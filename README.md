@@ -120,6 +120,7 @@ Para configurar o pipeline no Azure DevOps:
 
 2. **Parâmetros Opcionais**:
    - `swaggerUrl` - URL customizada do Swagger (padrão: https://api.nossafintech.com.br/swagger/v1/swagger.json)
+   - O pipeline define automaticamente a variável `SWAGGER_URL` baseada no parâmetro
 
 3. **Execução Manual**:
    - No Azure DevOps, ao executar o pipeline manualmente, você pode passar a URL do Swagger como parâmetro
