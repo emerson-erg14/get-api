@@ -118,12 +118,12 @@ Para configurar o pipeline no Azure DevOps:
    - `APISUPERSIMPLES_USER` - Usuário da API
    - `APISUPERSIMPLES_PASSWORD` - Senha da API
 
-2. **Parâmetros Opcionais**:
-   - `swaggerUrl` - URL customizada do Swagger (padrão: https://api.nossafintech.com.br/swagger/v1/swagger.json)
-   - O pipeline define automaticamente a variável `SWAGGER_URL` baseada no parâmetro
+2. **Variáveis Opcionais**:
+   - `SWAGGER_URL` - URL customizada do Swagger (padrão: https://api.nossafintech.com.br/swagger/v1/swagger.json)
+   - Pode ser sobrescrita via variáveis de pipeline no Azure DevOps
 
 3. **Execução Manual**:
-   - No Azure DevOps, ao executar o pipeline manualmente, você pode passar a URL do Swagger como parâmetro
+   - No Azure DevOps, configure a variável `SWAGGER_URL` nas configurações do pipeline para usar uma URL customizada
 
 ---------------------------------------
 ## 🔍 Camadas da arquitetura
@@ -539,11 +539,8 @@ Pipeline configurado para execução automática com relatórios precisos:
 
 **Configuração:**
 ```yaml
-parameters:
-- name: swaggerUrl
-  displayName: 'URL do Swagger (opcional)'
-  type: string
-  default: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
+variables:
+  SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
 ```
 
 **Resultados:**

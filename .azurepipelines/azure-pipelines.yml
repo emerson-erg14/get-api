@@ -14,14 +14,8 @@ variables:
   APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
   APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
   
-  # URL do Swagger - será definida no step
+  # URL do Swagger - pode ser sobrescrita via variável de pipeline
   SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
-
-parameters:
-- name: swaggerUrl
-  displayName: 'URL do Swagger (opcional)'
-  type: string
-  default: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
 
 pool:
   vmImage: windows-latest
@@ -35,7 +29,7 @@ steps:
 - script: |
     echo "🔍 Configurações do Pipeline:"
     echo "Base URL: $(CYPRESS_BASE_URL)"
-    echo "Swagger URL: ${{ parameters.swaggerUrl }}"
+    echo "Swagger URL: $(SWAGGER_URL)"
     echo "Total de cenários esperados: 12"
     echo "  - Agreement: 2 cenários"
     echo "  - Address: 5 cenários" 
@@ -43,11 +37,6 @@ steps:
     echo "  - Swagger: 3 cenários"
     echo "  - Total: 12 cenários"
   displayName: 'Exibir Configurações'
-
-- script: |
-    echo "Setting SWAGGER_URL environment variable"
-    echo "##vso[task.setvariable variable=SWAGGER_URL]${{ parameters.swaggerUrl }}"
-  displayName: 'Definir URL do Swagger'
 
 - script: npm install
   displayName: 'Instalar Dependências'
