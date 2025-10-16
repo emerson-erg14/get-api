@@ -57,33 +57,6 @@ describe ('Margin', ()=>{
     });
 
 
-    it.skip('Margin - Deletar Reserva', () => {
-
-        const headers = {
-            Authorization: '1107E898-8931-41A6-B416-1C18F68DA065',
-            'Content-Type': 'application/json',
-        };
-
-        const body = {
-            agreementId: '28d45c0d-d857-4e10-abea-be81c6f2a6d1',
-            productType: 'ConsignedCreditCardWithdrawal',
-            registrationNumber: '168',
-            contractNumber: 'teste',
-            contractValue: 6000,
-            contractInstallmentValue: 500,
-            installments: 12,
-            lastInstallmentValue: 500,
-            contractId: 'teste',
-        };
-
-        cy.deleteReserv(body, headers)
-            .then((response) => {
-                expect(response.status).to.equal(500);
-                expect(response.body).to.include('Product not found');
-                cy.log(JSON.stringify(response.body));
-                Cypress.env('Status_Code', response.status);
-            });
-    });
 
 })
 

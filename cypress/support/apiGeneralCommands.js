@@ -19,3 +19,29 @@ Cypress.Commands.add('generateTokenAsAdmin', () => {
         return response.body.access_token;
     });
 });
+
+Cypress.Commands.add('validateSwagger', (swaggerUrl) => {
+    const validatorUrl = `https://validator.swagger.io/validator/debug?url=${swaggerUrl}`;
+    
+    return cy.request({
+        method: 'GET',
+        url: validatorUrl,
+        failOnStatusCode: false
+    }).then((response) => {
+        expect(response.status).to.eql(200);
+        
+        // Verifica se a resposta contém dados
+        expect(response.body).to.not.be.null;
+        
+        // Se há mensagens no JSON, significa que há erros
+        if (response.body.messages && response.body.messages.length > 0) {
+            cy.log('❌ Swagger validation failed with errors:');
+            cy.log(JSON.stringify(response.body.messages, null, 2));
+            throw new Error(`Swagger validation failed. Found ${response.body.messages.length} error(s).`);
+        } else {
+            cy.log('✅ Swagger validation successful - no errors found');
+        }
+        
+        return response.body;
+    });
+});

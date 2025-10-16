@@ -28,7 +28,8 @@ module.exports = defineConfig({
   },
     env: {
         login: process.env.APISUPERSIMPLES_USER,
-        password: process.env.APISUPERSIMPLES_PASSWORD
+        password: process.env.APISUPERSIMPLES_PASSWORD,
+        swaggerUrl: process.env.SWAGGER_URL || 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
     },
     video: true
 })

@@ -33,23 +33,6 @@ describe ('Address', ()=>{
         });
     });
 
-    it.skip('Get Agreements - Deve retornar Check Available Balance', () => {
-        cy.generateTokenAsAdmin().then((token) => {
-            Cypress.env('adminToken', token);
-        });
-
-        const cpf = '11533577633'
-        const typeQuery = 2
-
-        cy.getOperationCheckAvailableBalance(cpf, typeQuery).then((response) => {
-            expect(response.status).to.equal(409);
-            expect(response.body.StatusCode).to.equal(409);
-            expect(response.body.Result).to.equal("Erro");
-
-            cy.log('Resposta completa:', JSON.stringify(response.body, null, 2));
-            Cypress.env('Status_Code', response.status);
-        });
-    });
 
 
     it('Post Agreements - Deve finalizar a operacao', () => {
@@ -97,31 +80,6 @@ describe ('Address', ()=>{
         });
     });
 
-    it.skip('Post Agreements - Deve atualizar o processo', () => {
-        cy.generateTokenAsAdmin().then((token) => {
-            Cypress.env('adminToken', token);
-        });
-
-        const body = {
-            data: {
-                id: "057a4293-e876-4b0f-8662-495f67c3c4d9"
-            }
-        };
-
-        cy.postUnicoCheckUpdateProcess(body).then((response) => {
-            expect(response.body).to.deep.equal({
-                StatusCode: 200
-            });
-
-            expect(response.body.StatusCode).to.equal(200);
-            expect(response.body.Result).to.equal("Sucesso");
-            expect(response.body.Message).to.equal("Processo atualizado!!!");
-            expect(response.body.Erro).to.be.null;
-            expect(response.body.Data).to.be.null;
-            expect(response.body.TotalItems).to.equal(0);
-            Cypress.env('Status_Code', response.status);
-        });
-    });
 
 
 })

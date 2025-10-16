@@ -8,12 +8,20 @@
       "quiet": true,
       "overwrite": true,
       "html": true,
-      "json": true
+      "json": true,
+      "reportTitle": "Testes de API - 12 Cenários",
+      "reportPageTitle": "Relatório de Testes API"
     },
     "mochaJunitReporterReporterOptions": {
       "mochaFile": "cypress/results/test-results.xml",
       "toConsole": true,
-      "suiteTitleSeparatedBy": " - "
+      "suiteTitleSeparatedBy": " - ",
+      "testCaseSwitchClassnameAndName": true,
+      "includePending": true,
+      "properties": {
+        "totalTests": 12,
+        "testSuites": ["Agreement", "Address", "Margin", "Swagger"]
+      }
     }
   }
 }

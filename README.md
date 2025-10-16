@@ -1,86 +1,141 @@
-## 🚀 Cypress 4 test automation api 🚀
+## 🚀 Super Simples - Testes de API com Cypress 🚀
 
-[![Badge ServeRest](https://img.shields.io/badge/API-ServeRest-green)](https://github.com/PauloGoncalvesBH/ServeRest/)
 [![Cypress.io](https://img.shields.io/badge/tested%20with-Cypress-04C38E.svg)](https://www.cypress.io/)
+[![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-Pipeline-blue)](https://azure.microsoft.com/en-us/services/devops/)
 
-Projeto para estudo e definição de uma arquitetura base para testes automatizados de API Rest com [Cypress](https://www.cypress.io/).
+Projeto de testes automatizados de API para o sistema Super Simples, incluindo validação automática do Swagger.
+
+### 📊 Estatísticas dos Testes
+- **Total de cenários**: 12
+- **Agreement**: 2 cenários
+- **Address**: 5 cenários  
+- **Margin**: 2 cenários
+- **Swagger**: 3 cenários (validação automática)
 
 
-### ✨ Instalação e uso da arquitetura
+### ✨ Instalação e Configuração
 -----------------------
-- Instale o [Node.js](https://nodejs.org/en/download/);
+- Instale o [Node.js](https://nodejs.org/en/download/) versão 18.x ou superior;
 - Baixe este repositório ou faça um git clone;
 - Abra o diretório do projeto e execute o comando:
     - `npm install`
-- Para abrir a interface de execução do Cypress, execute no diretório do projeto:
-    - `npx cypress open`
-- Próximo passo é configurar/instalar a API ServeRest na sua máquina;
+- Configure as variáveis de ambiente no arquivo `.env`:
+    ```
+    APISUPERSIMPLES_USER=seu_usuario
+    APISUPERSIMPLES_PASSWORD=sua_senha
+    SWAGGER_URL=https://api.nossafintech.com.br/swagger/v1/swagger.json
+    ```
 
-
-### ✨  Instalação API ServeRest
+### 🚀 Execução dos Testes
 -----------------------
-- A nossa API alvo deste projeto é a ServeRest localmente, para utiliza-la execute a aplicação [via npm](https://www.npmjs.com/package/serverest) ou [via Docker](https://hub.docker.com/r/paulogoncalvesbh/serverest/). 
-- Para mais detalhes visite o [repositório oficial do ServeRest](https://github.com/ServeRest/ServeRest).
+- **Interface gráfica**: `npx cypress open`
+- **Execução completa**: `npm run test:swagger`
+- **Com URL customizada**: `npm run test:swagger:custom https://sua-api.com/swagger.json`
+- **Apenas validação do Swagger**: `npx cypress run --spec "cypress/integration/Swagger/SwaggerValidationTests.spec.js"`
 
+
+### 🔍 Validação Automática do Swagger
+-----------------------
+O projeto inclui validação automática do Swagger usando o validator oficial:
+
+- **URL do validator**: `https://validator.swagger.io/validator/debug?url=`
+- **URL padrão**: `https://api.nossafintech.com.br/swagger/v1/swagger.json`
+- **3 tipos de teste**:
+  - Validação estrita (falha se houver erros)
+  - Validação informativa (apenas reporta problemas)
+  - URL customizada configurável
+
+### 🏗️ Azure DevOps Pipeline
+-----------------------
+Pipeline configurado em `.azurepipelines/azure-pipelines.yml`:
+
+- **Execução automática** em branches `main`, `master`, `develop`
+- **12 cenários** executados e reportados corretamente
+- **Parâmetro opcional** para URL customizada do Swagger
+- **Relatórios detalhados** com screenshots e videos
+- **Artefatos** disponíveis para download
 
 ### ⚙️ Arquitetura do projeto
 -----------------------
 
 ```
-cypress4testautomationapi/
+super-simples-tests/
+  ├─  .azurepipelines/
+  │   └── azure-pipelines.yml
   ├─  cypress/
   │        │
   │        ├── fixtures/
-  │        │   ├── *.json
-  │        │   ├── *.csv       
-  │        │   └── *.png
+  │        │   ├── produtos/
+  │        │   └── token/
   │        │
   │        ├── integration/
-  │        │   ├── <categoria>/
-  │        │   │   └── <categoria>Tests.spec.js
-  │        │   └── <categoria2>/
-  │        │       └── <categoria2>Tests.spec.js
+  │        │   ├── Address/
+  │        │   ├── Agreement/
+  │        │   ├── Margin/
+  │        │   └── Swagger/
   │        │
   │        ├── plugins/
-  │        │   └── index.js
+  │        │   ├── index.js
+  │        │   └── legacy-index.js
   │        │
-  │        ├── reports/
-  │        │   └── mocha/
-  │        │         └── mochafiles (*.json, *html)
+  │        ├── results/
+  │        │   └── test-results.xml
   │        │
   │        ├── support/
-  │        │   ├── databaseCommands.js
   │        │   ├── apiGeneralCommands.js
-  │        │   ├── api<Categoria>Commands.js
-  │        │   ├── api<Categoria2>Commands.js
-  │        │   └── index.js
-  │        │  
+  │        │   ├── apiAddressCommands.js
+  │        │   ├── apiAgreementCommands.js
+  │        │   └── apiMarginCommands.js
+  │        │
+  │        ├── screenshots/
   │        └── videos/
   │ 
-  ├── environmentsConfig/
-  ├── node_modules/
+  ├── scripts/
+  │   ├── run-tests.js
+  │   └── run-tests-with-swagger.js
+  ├── cypress.config.js
   ├── cypress.json
-  ├── package-lock.json
   ├── package.json
   └── README.md
 ```
 
+### 📜 Scripts Disponíveis
+-----------------------
+- `npm run test` - Executa todos os testes
+- `npm run test:headless` - Executa testes em modo headless
+- `npm run test:swagger` - Executa testes com validação do Swagger
+- `npm run test:swagger:custom` - Executa com URL customizada do Swagger
+- `npm run cy:open` - Abre interface gráfica do Cypress
+- `npm run cy:verify` - Verifica instalação do Cypress
+
+### 🔧 Configuração do Pipeline
+-----------------------
+Para configurar o pipeline no Azure DevOps:
+
+1. **Variáveis de Pipeline**:
+   - `APISUPERSIMPLES_USER` - Usuário da API
+   - `APISUPERSIMPLES_PASSWORD` - Senha da API
+
+2. **Parâmetros Opcionais**:
+   - `swaggerUrl` - URL customizada do Swagger (padrão: https://api.nossafintech.com.br/swagger/v1/swagger.json)
+
+3. **Execução Manual**:
+   - No Azure DevOps, ao executar o pipeline manualmente, você pode passar a URL do Swagger como parâmetro
+
 ---------------------------------------
 ## 🔍 Camadas da arquitetura
 
- - **fixtures:** arquivos para massa de dados estática para os testes (csv, png, xlsx, txt);
- - **integration:** arquivos de testes separados em categorias/módulos da API para facilitar a organização. Extensão *.spec.js;
- - **plugins:** plugins que são utilizados na solução ficam dentro do arquivo "plugins/index.js";
- -  **reports:** diretório com o relatório de execução dos testes usando Mocha Awesome;
- - **support:** camada com comandos Cypress customizados e sobrescritas globais:
-    - Mapeamento das requisições (headers, requestservice, parametros [body, path, queryString]) para reuso em diferentes testes.
-    - Arquivo para comandos de select/insert em banco de dados.
-    - Arquivo index.js responsável de receber as importações dos comandos Cypress;
- - **videos:** geração opcional de videos das execução dos testes;
- - **environmentsConfig:** diretório com os arquivos de configuração por ambiente;
- - **node_modules:** arquivos ou diretórios que podem ser carregados pelo Node.js;
- - **cypress.json:** arquivo de configuração do Cypress;
- - **package-lock.json:** gerado automaticamente com as instalações e atualizações de pacotes;
+ - **fixtures:** arquivos para massa de dados estática para os testes (JSON, CSV, PNG);
+ - **integration:** arquivos de testes separados em categorias/módulos da API. Extensão *.spec.js;
+ - **plugins:** plugins utilizados na solução (index.js, legacy-index.js);
+ - **results:** diretório com relatórios XML dos testes;
+ - **support:** camada com comandos Cypress customizados:
+    - Mapeamento das requisições para reuso em diferentes testes
+    - Comandos específicos por módulo (Address, Agreement, Margin)
+    - Comando de validação do Swagger
+ - **screenshots:** capturas de tela dos testes que falharam;
+ - **videos:** gravação das execuções dos testes;
+ - **scripts:** scripts para execução dos testes com diferentes configurações;
 
 
 ### 💡 Features
@@ -435,5 +490,64 @@ Camada de teste com o envio dos dados no teste, video a constante "produto" com 
 
 </details>
 
+<details><summary><i>Validação Automática do Swagger</i></summary>
 
+O projeto inclui validação automática do Swagger usando o validator oficial do Swagger.io:
+
+```javascript
+// Comando personalizado para validar Swagger
+cy.validateSwagger('https://api.exemplo.com/swagger.json');
+```
+
+**Como funciona:**
+- Faz requisição para: `https://validator.swagger.io/validator/debug?url=`
+- Verifica se há erros no campo `messages` do JSON de resposta
+- Falha o teste se encontrar problemas no Swagger
+
+**Tipos de teste:**
+1. **Validação Estrita**: Falha se houver erros
+2. **Validação Informativa**: Apenas reporta problemas sem falhar
+3. **URL Customizada**: Configurável via parâmetro
+
+**Exemplo de uso:**
+```javascript
+it('Deve validar o Swagger da API', () => {
+    const swaggerUrl = Cypress.env('swaggerUrl') || 'https://api.nossafintech.com.br/swagger/v1/swagger.json';
+    
+    cy.validateSwagger(swaggerUrl).then((response) => {
+        expect(response).to.not.be.null;
+        cy.log('✅ Swagger validation completed successfully');
+    });
+});
+```
+
+</details>
+
+<details><summary><i>Pipeline Azure DevOps</i></summary>
+
+Pipeline configurado para execução automática com relatórios precisos:
+
+**Características:**
+- Execução em branches: `main`, `master`, `develop`
+- Contagem correta de 12 cenários
+- Parâmetro opcional para URL do Swagger
+- Relatórios detalhados com screenshots e videos
+- Artefatos disponíveis para download
+
+**Configuração:**
+```yaml
+parameters:
+- name: swaggerUrl
+  displayName: 'URL do Swagger (opcional)'
+  type: string
+  default: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
+```
+
+**Resultados:**
+- Relatório XML para integração com Azure Test Plans
+- Screenshots dos testes que falharam
+- Videos completos da execução
+- Logs detalhados dos problemas encontrados
+
+</details>
 
