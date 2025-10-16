@@ -2,16 +2,16 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-// Função para executar testes com URL do Swagger configurável
-function runTestsWithSwagger(swaggerUrl = 'https://api.nossafintech.com.br/swagger/v1/swagger.json') {
+// Função para executar testes com URL do Swagger do arquivo .env
+function runTestsWithSwagger(swaggerUrl) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const resultsDir = path.resolve('cypress/results');
     const oldFile = path.join(resultsDir, 'test-results.xml');
     const newFile = path.join(resultsDir, `test-results-${timestamp}.xml`);
 
     console.log('🔍 Configurações:');
-    console.log(`Swagger URL: ${swaggerUrl}`);
-    console.log(`Validator URL: https://validator.swagger.io/validator/debug?url=${swaggerUrl}`);
+    console.log(`Swagger URL: ${swaggerUrl || 'Será lida do arquivo .env'}`);
+    console.log(`Validator URL: https://validator.swagger.io/validator/debug?url=${swaggerUrl || '[URL_DO_ENV]'}`);
     console.log('Total de cenários esperados: 12');
     console.log('  - Agreement: 2 cenários');
     console.log('  - Address: 5 cenários');
@@ -23,9 +23,13 @@ function runTestsWithSwagger(swaggerUrl = 'https://api.nossafintech.com.br/swagg
 
     // Configurar variáveis de ambiente
     const env = {
-        ...process.env,
-        SWAGGER_URL: swaggerUrl
+        ...process.env
     };
+    
+    // Se uma URL foi passada como parâmetro, usar ela, senão usar a do .env
+    if (swaggerUrl) {
+        env.SWAGGER_URL = swaggerUrl;
+    }
 
     const cypress = spawn('npx', ['cypress', 'run'], { 
         shell: true,
@@ -63,7 +67,7 @@ if (customSwaggerUrl) {
     console.log(`🎯 Usando URL customizada do Swagger: ${customSwaggerUrl}`);
     runTestsWithSwagger(customSwaggerUrl);
 } else {
-    console.log('🎯 Usando URL padrão do Swagger');
+    console.log('🎯 Usando URL do arquivo .env');
     runTestsWithSwagger();
 }
 

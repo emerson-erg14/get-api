@@ -19,7 +19,7 @@ Projeto de testes automatizados de API para o sistema Super Simples, incluindo v
 - Baixe este repositório ou faça um git clone;
 - Abra o diretório do projeto e execute o comando:
     - `npm install`
-- Configure as variáveis de ambiente no arquivo `.env`:
+- Configure as variáveis de ambiente criando um arquivo `.env` na raiz do projeto:
     ```
     APISUPERSIMPLES_USER=seu_usuario
     APISUPERSIMPLES_PASSWORD=sua_senha
@@ -32,6 +32,8 @@ Projeto de testes automatizados de API para o sistema Super Simples, incluindo v
 - **Execução completa**: `npm run test:swagger`
 - **Com URL customizada**: `npm run test:swagger:custom https://sua-api.com/swagger.json`
 - **Apenas validação do Swagger**: `npx cypress run --spec "cypress/integration/Swagger/SwaggerValidationTests.spec.js"`
+
+**Importante**: A URL do Swagger deve ser configurada no arquivo `.env` com a variável `SWAGGER_URL`
 
 
 ### 🔍 Validação Automática do Swagger

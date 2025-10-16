@@ -3,9 +3,8 @@
 describe('Swagger Validation', () => {
 
     it('Deve validar o Swagger da API', () => {
-        // URL do Swagger que será validada
-        // Pode ser configurada via variável de ambiente ou usar a URL padrão
-        const swaggerUrl = Cypress.env('swaggerUrl') || 'https://api.nossafintech.com.br/swagger/v1/swagger.json';
+        // URL do Swagger que será validada via variável de ambiente
+        const swaggerUrl = Cypress.env('swaggerUrl');
         
         cy.log(`Validating Swagger from: ${swaggerUrl}`);
         
@@ -21,12 +20,12 @@ describe('Swagger Validation', () => {
     });
 
     it('Deve validar o Swagger com URL customizada', () => {
-        // Teste adicional para validar com uma URL específica
-        const customSwaggerUrl = 'https://api.nossafintech.com.br/swagger/v1/swagger.json';
+        // Teste adicional para validar com a URL do arquivo .env
+        const swaggerUrl = Cypress.env('swaggerUrl');
         
-        cy.log(`Validating custom Swagger URL: ${customSwaggerUrl}`);
+        cy.log(`Validating Swagger URL from .env: ${swaggerUrl}`);
         
-        cy.validateSwagger(customSwaggerUrl).then((response) => {
+        cy.validateSwagger(swaggerUrl).then((response) => {
             expect(response).to.not.be.null;
             cy.log('✅ Custom Swagger validation completed successfully');
             Cypress.env('Status_Code', 200);
@@ -35,7 +34,7 @@ describe('Swagger Validation', () => {
 
     it('Deve verificar o status do Swagger (modo informativo)', () => {
         // Este teste não falha se houver erros, apenas reporta o status
-        const swaggerUrl = Cypress.env('swaggerUrl') || 'https://api.nossafintech.com.br/swagger/v1/swagger.json';
+        const swaggerUrl = Cypress.env('swaggerUrl');
         const validatorUrl = `https://validator.swagger.io/validator/debug?url=${swaggerUrl}`;
         
         cy.request({
