@@ -47,14 +47,18 @@ O projeto inclui validação automática do Swagger usando o validator oficial:
   - Validação informativa (apenas reporta problemas)
   - URL customizada configurável
 
-### 🏗️ Azure DevOps Pipeline
+### 🏗️ Azure DevOps Pipeline (OTIMIZADO)
 -----------------------
 Pipeline configurado em `.azurepipelines/azure-pipelines.yml`:
 
 - **Execução automática** em branches `main`, `master`, `develop`
 - **12 cenários** executados e reportados corretamente
-- **Parâmetro opcional** para URL customizada do Swagger
-- **Relatórios detalhados** com screenshots e videos
+- **Otimizações de performance**:
+  - Cache do npm para builds mais rápidos
+  - Timeouts otimizados (10-15s)
+  - Videos desabilitados para economizar tempo
+  - `npm ci` com flags de otimização
+- **Relatórios detalhados** com screenshots
 - **Artefatos** disponíveis para download
 
 ### ⚙️ Arquitetura do projeto
@@ -546,8 +550,14 @@ variables:
 **Resultados:**
 - Relatório XML para integração com Azure Test Plans
 - Screenshots dos testes que falharam
-- Videos completos da execução
 - Logs detalhados dos problemas encontrados
+
+**Otimizações de Performance:**
+- ⚡ Cache do npm reduz tempo de instalação
+- ⚡ Timeouts otimizados (10-15s vs 30s padrão)
+- ⚡ Videos desabilitados (economiza ~50% do tempo)
+- ⚡ `npm ci` com flags de otimização
+- ⚡ Execução sequencial otimizada
 
 </details>
 

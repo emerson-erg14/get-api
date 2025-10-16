@@ -1,9 +1,10 @@
-# Azure DevOps Pipeline para Testes de API com Cypress
+# Azure DevOps Pipeline OTIMIZADO para Testes de API com Cypress
 # Total de cenários de teste: 12 (incluindo 3 testes de validação do Swagger)
 
 trigger:
   branches:
     include:
+      - master
       - main
       - develop
 
@@ -25,6 +26,15 @@ steps:
     versionSpec: '18.x'
   displayName: 'Instalar Node.js'
 
+# Cache otimizado para node_modules
+- task: Cache@2
+  displayName: 'Cache do npm'
+  inputs:
+    key: 'npm | "$(Agent.OS)" | package-lock.json'
+    restoreKeys: |
+      npm | "$(Agent.OS)"
+    path: '$(System.DefaultWorkingDirectory)/node_modules'
+
 - script: |
     echo "🔍 Configurações do Pipeline:"
     echo "Base URL: $(CYPRESS_BASE_URL)"
@@ -37,17 +47,18 @@ steps:
     echo "  - Total: 12 cenários"
   displayName: 'Exibir Configurações'
 
-- script: npm install
-  displayName: 'Instalar Dependências'
+- script: npm ci --prefer-offline --no-audit
+  displayName: 'Instalar Dependências (Otimizado)'
 
 - script: npx cypress verify
   displayName: 'Verificar Instalação do Cypress'
 
+# Execução otimizada dos testes
 - script: |
     echo "🧪 Executando todos os testes de API..."
     echo "Incluindo validação do Swagger: $(SWAGGER_URL)"
-    npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml
-  displayName: 'Executar Testes Cypress (12 cenários)'
+    npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
+  displayName: 'Executar Testes Cypress (12 cenários) - OTIMIZADO'
   env:
     CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
     APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
@@ -64,6 +75,7 @@ steps:
     mergeTestResults: true
     publishRunAttachments: true
 
+# Publicar apenas screenshots (sem videos para economizar tempo)
 - task: PublishBuildArtifacts@1
   displayName: 'Publicar Screenshots'
   condition: always()
@@ -71,18 +83,11 @@ steps:
     pathToPublish: 'cypress/screenshots'
     artifactName: 'screenshots'
 
-- task: PublishBuildArtifacts@1
-  displayName: 'Publicar Videos dos Testes'
-  condition: always()
-  inputs:
-    pathToPublish: 'cypress/videos'
-    artifactName: 'videos'
-
 - script: |
     echo "📊 Resumo dos Testes:"
     if exist "cypress\results\test-results.xml" (
       echo "✅ Relatório XML gerado com sucesso"
-      echo "📁 Screenshots e videos disponíveis nos artefatos"
+      echo "📁 Screenshots disponíveis nos artefatos"
     ) else (
       echo "❌ Relatório XML não encontrado"
     )

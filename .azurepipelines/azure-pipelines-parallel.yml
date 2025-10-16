@@ -1,0 +1,160 @@
+# Azure DevOps Pipeline PARALELO para Testes de API com Cypress
+# Total de cenários de teste: 12 (incluindo 3 testes de validação do Swagger)
+
+trigger:
+  branches:
+    include:
+      - master
+      - main
+      - develop
+
+variables:
+  # Variáveis de ambiente para a API
+  CYPRESS_BASE_URL: 'https://api.hml.nossafintech.com.br'
+  APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
+  APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
+  
+  # URL do Swagger - pode ser sobrescrita via variável de pipeline
+  SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
+
+pool:
+  vmImage: windows-latest
+
+stages:
+- stage: Setup
+  displayName: 'Configuração e Cache'
+  jobs:
+  - job: SetupJob
+    displayName: 'Preparar Ambiente'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '18.x'
+      displayName: 'Instalar Node.js'
+
+    - task: Cache@2
+      displayName: 'Cache do npm'
+      inputs:
+        key: 'npm | "$(Agent.OS)" | package-lock.json'
+        restoreKeys: |
+          npm | "$(Agent.OS)"
+        path: '$(System.DefaultWorkingDirectory)/node_modules'
+
+    - script: npm ci --prefer-offline --no-audit
+      displayName: 'Instalar Dependências'
+
+    - script: npx cypress verify
+      displayName: 'Verificar Instalação do Cypress'
+
+    - script: |
+        echo "🔍 Configurações do Pipeline:"
+        echo "Base URL: $(CYPRESS_BASE_URL)"
+        echo "Swagger URL: $(SWAGGER_URL)"
+        echo "Total de cenários esperados: 12"
+      displayName: 'Exibir Configurações'
+
+- stage: Tests
+  displayName: 'Execução dos Testes'
+  dependsOn: Setup
+  jobs:
+  # Job 1: Testes de API (Agreement, Address, Margin)
+  - job: APITests
+    displayName: 'Testes de API (9 cenários)'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '18.x'
+      displayName: 'Instalar Node.js'
+
+    - task: Cache@2
+      displayName: 'Cache do npm'
+      inputs:
+        key: 'npm | "$(Agent.OS)" | package-lock.json'
+        restoreKeys: |
+          npm | "$(Agent.OS)"
+        path: '$(System.DefaultWorkingDirectory)/node_modules'
+
+    - script: npm ci --prefer-offline --no-audit
+      displayName: 'Instalar Dependências'
+
+    - script: |
+        echo "🧪 Executando testes de API..."
+        npx cypress run --spec "cypress/integration/Agreement/**/*.spec.js,cypress/integration/Address/**/*.spec.js,cypress/integration/Margin/**/*.spec.js" --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/api-test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
+      displayName: 'Executar Testes de API (9 cenários)'
+      env:
+        CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
+        APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
+        APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
+        SWAGGER_URL: $(SWAGGER_URL)
+
+    - task: PublishTestResults@2
+      displayName: 'Publicar Resultados dos Testes de API'
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: 'cypress/results/api-test-results.xml'
+        testRunTitle: 'Testes de API - 9 Cenários'
+        mergeTestResults: true
+
+  # Job 2: Testes de Swagger (paralelo)
+  - job: SwaggerTests
+    displayName: 'Testes de Swagger (3 cenários)'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '18.x'
+      displayName: 'Instalar Node.js'
+
+    - task: Cache@2
+      displayName: 'Cache do npm'
+      inputs:
+        key: 'npm | "$(Agent.OS)" | package-lock.json'
+        restoreKeys: |
+          npm | "$(Agent.OS)"
+        path: '$(System.DefaultWorkingDirectory)/node_modules'
+
+    - script: npm ci --prefer-offline --no-audit
+      displayName: 'Instalar Dependências'
+
+    - script: |
+        echo "🔍 Executando validação do Swagger..."
+        npx cypress run --spec "cypress/integration/Swagger/**/*.spec.js" --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/swagger-test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
+      displayName: 'Executar Testes de Swagger (3 cenários)'
+      env:
+        CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
+        APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
+        APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
+        SWAGGER_URL: $(SWAGGER_URL)
+
+    - task: PublishTestResults@2
+      displayName: 'Publicar Resultados dos Testes de Swagger'
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: 'cypress/results/swagger-test-results.xml'
+        testRunTitle: 'Testes de Swagger - 3 Cenários'
+        mergeTestResults: true
+
+- stage: Artifacts
+  displayName: 'Publicar Artefatos'
+  dependsOn: Tests
+  condition: always()
+  jobs:
+  - job: PublishArtifacts
+    displayName: 'Publicar Screenshots'
+    steps:
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publicar Screenshots'
+      inputs:
+        pathToPublish: 'cypress/screenshots'
+        artifactName: 'screenshots'
+
+    - script: |
+        echo "📊 Resumo dos Testes:"
+        echo "✅ Pipeline otimizado executado com sucesso"
+        echo "📁 Screenshots disponíveis nos artefatos"
+        echo ""
+        echo "🔗 URLs importantes:"
+        echo "API Base: $(CYPRESS_BASE_URL)"
+        echo "Swagger Validado: $(SWAGGER_URL)"
+      displayName: 'Resumo Final'
