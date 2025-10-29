@@ -42,6 +42,10 @@ Cypress.Commands.add('validateSwagger', (swaggerUrl) => {
             cy.log('✅ Swagger validation successful - no errors found');
         }
         
-        return response.body;
+        // Store the response body for later use
+        cy.wrap(response.body).as('swaggerResponse');
+    }).then(() => {
+        // Return the stored response body
+        return cy.get('@swaggerResponse');
     });
 });
