@@ -15,7 +15,8 @@ Cypress.Commands.add('getAllAddress', () => {
         headers: {
             'Authorization': `Bearer ${token}`
         },
-        failOnStatusCode: false
+        failOnStatusCode: false,
+        timeout: 10000 // Reduzir timeout para 10 segundos
     });
 });
 

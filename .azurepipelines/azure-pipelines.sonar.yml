@@ -48,15 +48,16 @@ steps:
     displayName: 'Verify Cypress installation'
 
   - script: |
-      echo "🧪 Executando todos os testes de API..."
+      echo "🧪 Executando todos os testes de API com Application Insights..."
       echo "Incluindo validação do Swagger: $(SWAGGER_URL)"
-      npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
-    displayName: 'Run Cypress tests'
+      npm run test:app-insights
+    displayName: 'Run Cypress tests with Application Insights'
     env:
       CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
       APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
       APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
       SWAGGER_URL: $(SWAGGER_URL)
+      APPLICATION_INSIGHTS_CONNECTION_STRING: $(APPLICATION_INSIGHTS_CONNECTION_STRING)
 
   - task: PublishTestResults@2
     displayName: 'Publish Cypress test results'

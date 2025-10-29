@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="9.813" tests="3" failures="0">
+  <testsuite name="Root Suite" timestamp="2025-10-29T18:06:58" tests="0" file="cypress\integration\Swagger\SwaggerValidationTests.spec.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Swagger Validation" timestamp="2025-10-29T18:06:58" tests="3" time="9.812" failures="0">
+    <testcase name="Swagger Validation Deve validar o Swagger da API" time="3.158" classname="Deve validar o Swagger da API">
+    </testcase>
+    <testcase name="Swagger Validation Deve validar o Swagger com URL customizada" time="2.365" classname="Deve validar o Swagger com URL customizada">
+    </testcase>
+    <testcase name="Swagger Validation Deve verificar o status do Swagger (modo informativo)" time="2.474" classname="Deve verificar o status do Swagger (modo informativo)">
+    </testcase>
+  </testsuite>
+</testsuites>

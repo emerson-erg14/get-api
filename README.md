@@ -29,6 +29,7 @@ Projeto de testes automatizados de API para o sistema Super Simples, incluindo v
 ### 🚀 Execução dos Testes
 -----------------------
 - **Interface gráfica**: `npx cypress open`
+- **Execução completa com Application Insights**: `npm run test:app-insights`
 - **Execução completa**: `npm run test:swagger`
 - **Com URL customizada**: `npm run test:swagger:custom https://sua-api.com/swagger.json`
 - **Apenas validação do Swagger**: `npx cypress run --spec "cypress/integration/Swagger/SwaggerValidationTests.spec.js"`
@@ -47,12 +48,25 @@ O projeto inclui validação automática do Swagger usando o validator oficial:
   - Validação informativa (apenas reporta problemas)
   - URL customizada configurável
 
+### 📊 Application Insights Integration
+-----------------------
+O projeto está integrado com Azure Application Insights para monitoramento e análise dos resultados:
+
+- **Envio Automático**: Resultados são enviados automaticamente após cada teste
+- **Eventos Customizados**: 
+  - `CypressTestResult`: Dados de cada teste individual
+  - `CypressTestSuiteResult`: Dados de cada suite de testes
+- **Métricas Incluídas**: Duração, taxa de sucesso, erros, timestamps
+- **Configuração**: Cadeia de conexão configurada no código
+- **Pipeline**: Integrado no Azure DevOps para execução automática
+
 ### 🏗️ Azure DevOps Pipeline (OTIMIZADO)
 -----------------------
 Pipeline configurado em `.azurepipelines/azure-pipelines.yml`:
 
 - **Execução automática** em branches `main`, `master`, `develop`
 - **12 cenários** executados e reportados corretamente
+- **Application Insights** integrado para monitoramento
 - **Otimizações de performance**:
   - Cache do npm para builds mais rápidos
   - Timeouts otimizados (10-15s)

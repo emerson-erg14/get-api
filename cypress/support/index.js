@@ -24,6 +24,7 @@ import './apiQiCommands'
 import './apiUnicoCheckCommands'
 import './apiGeneralCommands'
 import './databaseCommands'
+import './appInsightsCommands'
 import '@bahmutov/cy-api/support'
 
 // Alternatively you can use CommonJS syntax:
