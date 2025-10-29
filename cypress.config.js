@@ -16,6 +16,16 @@ module.exports = defineConfig({
     baseUrl: process.env.CYPRESS_BASE_URL || 'https://api.hml.nossafintech.com.br',
     retries: { runMode: 2, openMode: 0 },
     setupNodeEvents(on, config) {
+      // Configuração otimizada para evitar problemas com tsx loader
+      on('before:browser:launch', (browser, launchOptions) => {
+        if (browser.name === 'chrome' && browser.isHeadless) {
+          launchOptions.args.push('--disable-gpu')
+          launchOptions.args.push('--no-sandbox')
+          launchOptions.args.push('--disable-dev-shm-usage')
+        }
+        return launchOptions
+      })
+      
       try {
         const legacy = require('./cypress/plugins/legacy-index')
         if (typeof legacy === 'function') {

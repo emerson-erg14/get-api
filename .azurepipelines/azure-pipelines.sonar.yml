@@ -3,6 +3,11 @@ pr:
     include:
       - master
 
+variables:
+  # Variáveis de ambiente para a API
+  CYPRESS_BASE_URL: 'https://api.hml.nossafintech.com.br'
+  SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
+
 pool:
   vmImage: 'windows-latest'
 
@@ -17,10 +22,16 @@ steps:
       versionSpec: '20.x'
     displayName: 'Install Node.js'
 
-  - script: npm install -g @angular/cli
-    displayName: 'Install Angular CLI'
+  # Cache otimizado para node_modules
+  - task: Cache@2
+    displayName: 'Cache do npm'
+    inputs:
+      key: 'npm | "$(Agent.OS)" | package-lock.json'
+      restoreKeys: |
+        npm | "$(Agent.OS)"
+      path: '$(System.DefaultWorkingDirectory)/node_modules'
 
-  - script: npm install
+  - script: npm ci --prefer-offline --no-audit
     displayName: 'Restore Dependencies'
 
   # --- Preparar análise Sonar ---
@@ -36,15 +47,34 @@ steps:
   - script: npx cypress verify
     displayName: 'Verify Cypress installation'
 
-  - script: npx cypress run
+  - script: |
+      echo "🧪 Executando todos os testes de API..."
+      echo "Incluindo validação do Swagger: $(SWAGGER_URL)"
+      npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
     displayName: 'Run Cypress tests'
+    env:
+      CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
+      APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
+      APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
+      SWAGGER_URL: $(SWAGGER_URL)
 
   - task: PublishTestResults@2
+    displayName: 'Publish Cypress test results'
+    condition: always()
     inputs:
       testResultsFormat: 'JUnit'
-      testResultsFiles: '**/cypress/results/*.xml'
-      searchFolder: '$(Build.SourcesDirectory)'
-    displayName: 'Publish Cypress test results'
+      testResultsFiles: 'cypress/results/test-results.xml'
+      testRunTitle: 'Testes de API - 12 Cenários'
+      mergeTestResults: true
+      publishRunAttachments: true
+
+  # --- Publicar screenshots ---
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Screenshots'
+    condition: always()
+    inputs:
+      pathToPublish: 'cypress/screenshots'
+      artifactName: 'screenshots'
 
   # --- Executar análise Sonar ---
   - task: SonarCloudAnalyze@3
@@ -56,3 +86,21 @@ steps:
   - task: SonarCloudPublish@3
     inputs:
       pollingTimeoutSec: '300'
+
+  # --- Resumo final ---
+  - script: |
+      echo "📊 Resumo dos Testes:"
+      if exist "cypress\results\test-results.xml" (
+        echo "✅ Relatório XML gerado com sucesso"
+        echo "📁 Screenshots disponíveis nos artefatos"
+      ) else (
+        echo "❌ Relatório XML não encontrado"
+      )
+      
+      echo ""
+      echo "🔗 URLs importantes:"
+      echo "API Base: $(CYPRESS_BASE_URL)"
+      echo "Swagger Validado: $(SWAGGER_URL)"
+      echo "Validator URL: https://validator.swagger.io/validator/debug?url=$(SWAGGER_URL)"
+    displayName: 'Resumo Final'
+    condition: always()

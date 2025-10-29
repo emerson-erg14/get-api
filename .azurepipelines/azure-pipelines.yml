@@ -11,8 +11,6 @@ trigger:
 variables:
   # Variáveis de ambiente para a API
   CYPRESS_BASE_URL: 'https://api.hml.nossafintech.com.br'
-  APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
-  APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
   
   # URL do Swagger - pode ser sobrescrita via variável de pipeline
   SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
@@ -23,7 +21,7 @@ pool:
 steps:
 - task: NodeTool@0
   inputs:
-    versionSpec: '18.x'
+    versionSpec: '20.x'
   displayName: 'Instalar Node.js'
 
 # Cache otimizado para node_modules
