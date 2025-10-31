@@ -6,6 +6,7 @@ const testSpecs = [
     'cypress/integration/Address/AddressTests.spec.js',
     'cypress/integration/Agreement/AgreementsTests.spec.js',
     'cypress/integration/Margin/MarginTests.spec.js',
+    'cypress/integration/Indication/IndicationTests.spec.js',
     'cypress/integration/Swagger/SwaggerValidationTests.spec.js'
 ];
 

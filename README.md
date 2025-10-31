@@ -6,10 +6,11 @@
 Projeto de testes automatizados de API para o sistema Super Simples, incluindo validação automática do Swagger.
 
 ### 📊 Estatísticas dos Testes
-- **Total de cenários**: 12
+- **Total de cenários**: 14
 - **Agreement**: 2 cenários
 - **Address**: 5 cenários  
 - **Margin**: 2 cenários
+- **Indication**: 2 cenários
 - **Swagger**: 3 cenários (validação automática)
 
 
