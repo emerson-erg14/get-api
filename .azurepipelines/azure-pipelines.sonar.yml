@@ -65,7 +65,7 @@ steps:
     inputs:
       testResultsFormat: 'JUnit'
       testResultsFiles: 'cypress/results/test-results.xml'
-      testRunTitle: 'Testes de API - 12 Cenários'
+      testRunTitle: 'Testes de API - 67 Cenários'
       mergeTestResults: true
       publishRunAttachments: true
 

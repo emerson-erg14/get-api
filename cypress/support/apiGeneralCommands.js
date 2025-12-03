@@ -34,10 +34,10 @@ Cypress.Commands.add('validateSwagger', (swaggerUrl) => {
         expect(response.body).to.not.be.null;
         
         // Se há mensagens no JSON, significa que há erros
-        if (response.body.messages && response.body.messages.length > 0) {
+        if (response.body.schemaValidationMessages && response.body.schemaValidationMessages.length > 0) {
             cy.log('❌ Swagger validation failed with errors:');
-            cy.log(JSON.stringify(response.body.messages, null, 2));
-            throw new Error(`Swagger validation failed. Found ${response.body.messages.length} error(s).`);
+            cy.log(JSON.stringify(response.body.schemaValidationMessages, null, 2));
+            throw new Error(`Swagger validation failed. Found ${response.body.schemaValidationMessages.length} error(s).`);
         } else {
             cy.log('✅ Swagger validation successful - no errors found');
         }

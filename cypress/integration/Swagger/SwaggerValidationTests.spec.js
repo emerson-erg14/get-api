@@ -45,9 +45,9 @@ describe('Swagger Validation', () => {
             expect(response.status).to.eql(200);
             expect(response.body).to.not.be.null;
             
-            if (response.body.messages && response.body.messages.length > 0) {
-                cy.log(`⚠️ Swagger tem ${response.body.messages.length} problema(s) encontrado(s):`);
-                response.body.messages.forEach((message, index) => {
+            if (response.body.schemaValidationMessages && response.body.schemaValidationMessages.length > 0) {
+                cy.log(`⚠️ Swagger tem ${response.body.schemaValidationMessages.length} problema(s) encontrado(s):`);
+                response.body.schemaValidationMessages.forEach((message, index) => {
                     cy.log(`${index + 1}. ${message.message || message}`);
                 });
             } else {

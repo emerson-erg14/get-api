@@ -1,12 +1,11 @@
 # Azure DevOps Pipeline OTIMIZADO para Testes de API com Cypress
-# Total de cenários de teste: 12 (incluindo 3 testes de validação do Swagger)
+# Total de cenários de teste: 67 (incluindo 3 testes de validação do Swagger)
 
 trigger:
   branches:
     include:
-      - master
       - main
-      - develop
+    
 
 variables:
   # Variáveis de ambiente para a API
@@ -37,12 +36,17 @@ steps:
     echo "🔍 Configurações do Pipeline:"
     echo "Base URL: $(CYPRESS_BASE_URL)"
     echo "Swagger URL: $(SWAGGER_URL)"
-    echo "Total de cenários esperados: 12"
+    echo "Total de cenários esperados: 67"
     echo "  - Agreement: 2 cenários"
     echo "  - Address: 5 cenários" 
     echo "  - Margin: 2 cenários"
+    echo "  - Parceiro Celcoin: 10 cenários"
+    echo "  - Parceiro QI: 8 cenários"
+    echo "  - Parceiro FGTS: 15 cenários"
+    echo "  - Parceiro INSS: 13 cenários"
+    echo "  - Parceiro Portabilidade: 9 cenários"
     echo "  - Swagger: 3 cenários"
-    echo "  - Total: 12 cenários"
+    echo "  - Total: 67 cenários"
   displayName: 'Exibir Configurações'
 
 - script: npm ci --prefer-offline --no-audit
@@ -56,7 +60,7 @@ steps:
     echo "🧪 Executando todos os testes de API..."
     echo "Incluindo validação do Swagger: $(SWAGGER_URL)"
     npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
-  displayName: 'Executar Testes Cypress (12 cenários) - OTIMIZADO'
+  displayName: 'Executar Testes Cypress (67 cenários) - OTIMIZADO'
   env:
     CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
     APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
@@ -69,7 +73,7 @@ steps:
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: 'cypress/results/test-results.xml'
-    testRunTitle: 'Testes de API - 12 Cenários'
+    testRunTitle: 'Testes de API - 67 Cenários'
     mergeTestResults: true
     publishRunAttachments: true
 
