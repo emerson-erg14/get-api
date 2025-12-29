@@ -65,9 +65,21 @@ steps:
     inputs:
       testResultsFormat: 'JUnit'
       testResultsFiles: 'cypress/results/test-results.xml'
-      testRunTitle: 'Testes de API - 67 Cenários'
+      testRunTitle: 'Testes de API - 16 Cenários'
       mergeTestResults: true
       publishRunAttachments: true
+
+  # --- Garantir que a pasta screenshots existe antes de publicar ---
+  - script: |
+      if not exist "cypress\screenshots" (
+        echo "📁 Criando pasta screenshots..."
+        mkdir cypress\screenshots
+        echo "# Pasta criada automaticamente pela pipeline" > cypress\screenshots\.gitkeep
+      ) else (
+        echo "✅ Pasta screenshots já existe"
+      )
+    displayName: 'Garantir pasta screenshots existe'
+    condition: always()
 
   # --- Publicar screenshots ---
   - task: PublishBuildArtifacts@1
