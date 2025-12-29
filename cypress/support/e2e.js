@@ -15,16 +15,8 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
-import './apiAgreementCommands'
-import './apiMarginCommands'
-import './apiAddressCommands'
-import './apiQICommands'
-import './apiCelcoinCommands'
-import './apiFGTSCommands'
-import './apiINSSCommands'
-import './apiPortabilidadeCommands'
 import './apiGeneralCommands'
-import './apiRegressivoCommands'
+import './apiDigitacaoCommands'
 import './databaseCommands'
 import './appInsightsCommands'
 import '@bahmutov/cy-api/support'

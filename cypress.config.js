@@ -12,8 +12,8 @@ module.exports = defineConfig({
       '**/__snapshots__/*',
       '**/__image_snapshots__/*'
     ],
-    supportFile: 'cypress/support/e2e.js',
-    baseUrl: process.env.CYPRESS_BASE_URL || 'https://api.hml.nossafintech.com.br',
+    supportFile: 'cypress/support/index.js',
+    baseUrl: process.env.CYPRESS_BASE_URL || 'https://nemesys.nossafintech.com.br',
     retries: { runMode: 2, openMode: 0 },
     setupNodeEvents(on, config) {
       // Configuração otimizada para evitar problemas com tsx loader

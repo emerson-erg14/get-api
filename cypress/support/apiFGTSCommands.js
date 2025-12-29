@@ -1,219 +1,178 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 
-Cypress.Commands.add('getApiAccessControlGetUrlContratacao', (idTypeOp, idCommissionTable) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
+// Função auxiliar para gerar headers padrão
+function getDefaultHeaders(token) {
+    const headers = {
+        'Accept': 'application/json, text/plain, */*',
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
+        'Sec-Fetch-Dest': 'empty',
+        'Sec-Fetch-Mode': 'cors',
+        'Sec-Fetch-Site': 'same-origin',
+        'sec-ch-ua': '"Google Chrome";v="143", "Chromium";v="143", "Not A(Brand";v="24"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+        'Accept-Encoding': 'gzip, deflate, br'
+    };
+    
+    // Adiciona cookie app_token se existir
+    let appToken = Cypress.env('app_token');
+    
+    if (appToken) {
+        headers['Cookie'] = `app_token=${appToken}`;
+    }
+    
+    return headers;
+}
 
-    return cy.request({
-        method: 'GET',
-        url: `/Api/V1/APIAccessControl/Get-URL-Contratacao/${idTypeOp}/${idCommissionTable}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
+// Comando para obter todos os tipos de operação por grupo e produtos
+Cypress.Commands.add('getAllOperationTypesByGroupAndProducts', () => {
+    return cy.window().then((win) => {
+        const token = Cypress.env('token') || win.localStorage.getItem('token');
+        expect(token).to.not.be.null;
+        expect(token).to.not.be.undefined;
+        
+        // Tenta pegar o cookie app_token do localStorage se não estiver no Cypress.env
+        let appToken = Cypress.env('app_token');
+        if (!appToken) {
+            appToken = win.localStorage.getItem('app_token');
+            if (appToken) {
+                Cypress.env('app_token', appToken);
+            }
+        }
+        
+        // Se ainda não encontrou, usa o valor do Postman como fallback
+        if (!appToken) {
+            appToken = 'a8f5f167-f44e-4c21-9a3b-8c7d6e9f0a1b';
+            Cypress.env('app_token', appToken);
+        }
+        
+        const headers = getDefaultHeaders(token);
+        
+        // Garante que o cookie está nos headers
+        if (appToken && !headers['Cookie']) {
+            headers['Cookie'] = `app_token=${appToken}`;
+        }
+        
+        return cy.api({
+            method: 'GET',
+            url: 'https://nemesys.nossafintech.com.br/Api/V1/OperationType/Get-All-By-Group-And-Products',
+            headers: headers
+        });
     });
 });
 
-Cypress.Commands.add('getBankGetAll', () => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: '/Api/V1/Bank/Get-All',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
+// Comando para obter todas as configurações de simulação
+Cypress.Commands.add('getAllConfigurationSimulation', () => {
+    return cy.window().then((win) => {
+        const token = Cypress.env('token') || win.localStorage.getItem('token');
+        expect(token).to.not.be.null;
+        expect(token).to.not.be.undefined;
+        
+        // Tenta pegar o cookie app_token do localStorage se não estiver no Cypress.env
+        let appToken = Cypress.env('app_token');
+        if (!appToken) {
+            appToken = win.localStorage.getItem('app_token');
+            if (appToken) {
+                Cypress.env('app_token', appToken);
+            }
+        }
+        
+        // Se ainda não encontrou, usa o valor do Postman como fallback
+        if (!appToken) {
+            appToken = 'a8f5f167-f44e-4c21-9a3b-8c7d6e9f0a1b';
+            Cypress.env('app_token', appToken);
+        }
+        
+        const headers = getDefaultHeaders(token);
+        
+        // Garante que o cookie está nos headers
+        if (appToken && !headers['Cookie']) {
+            headers['Cookie'] = `app_token=${appToken}`;
+        }
+        
+        return cy.api({
+            method: 'GET',
+            url: 'https://nemesys.nossafintech.com.br/Api/V1/ConfigurationSimulation/Get-All',
+            headers: headers
+        });
     });
 });
 
-Cypress.Commands.add('getCommissionTableCorbanGetAllToPartner', () => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: '/Api/V1/CommissionTableCorban/Get-All-To-Partner',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
+// Comando para verificar saldo disponível
+Cypress.Commands.add('checkAvailableBalance', (cpf, typeQuery) => {
+    return cy.window().then((win) => {
+        const token = Cypress.env('token') || win.localStorage.getItem('token');
+        expect(token).to.not.be.null;
+        expect(token).to.not.be.undefined;
+        
+        // Tenta pegar o cookie app_token do localStorage se não estiver no Cypress.env
+        let appToken = Cypress.env('app_token');
+        if (!appToken) {
+            appToken = win.localStorage.getItem('app_token');
+            if (appToken) {
+                Cypress.env('app_token', appToken);
+            }
+        }
+        
+        // Se ainda não encontrou, usa o valor do Postman como fallback
+        if (!appToken) {
+            appToken = 'a8f5f167-f44e-4c21-9a3b-8c7d6e9f0a1b';
+            Cypress.env('app_token', appToken);
+        }
+        
+        const headers = getDefaultHeaders(token);
+        
+        // Garante que o cookie está nos headers
+        if (appToken && !headers['Cookie']) {
+            headers['Cookie'] = `app_token=${appToken}`;
+        }
+        
+        return cy.api({
+            method: 'GET',
+            url: `https://nemesys.nossafintech.com.br/Api/V1/Operation/Check-Available-Balance?cpf=${cpf}&typeQuery=${typeQuery}`,
+            headers: headers
+        });
     });
 });
 
-Cypress.Commands.add('postOperationUploadFiles', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Operation/Upload-Files',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
+// Comando para obter lista de consultas ativas por registro
+Cypress.Commands.add('getListQueryActiveByRegister', (rowIni, rowFim, internalQuery) => {
+    return cy.window().then((win) => {
+        const token = Cypress.env('token') || win.localStorage.getItem('token');
+        expect(token).to.not.be.null;
+        expect(token).to.not.be.undefined;
+        
+        // Tenta pegar o cookie app_token do localStorage se não estiver no Cypress.env
+        let appToken = Cypress.env('app_token');
+        if (!appToken) {
+            appToken = win.localStorage.getItem('app_token');
+            if (appToken) {
+                Cypress.env('app_token', appToken);
+            }
+        }
+        
+        // Se ainda não encontrou, usa o valor do Postman como fallback
+        if (!appToken) {
+            appToken = 'a8f5f167-f44e-4c21-9a3b-8c7d6e9f0a1b';
+            Cypress.env('app_token', appToken);
+        }
+        
+        const headers = getDefaultHeaders(token);
+        
+        // Garante que o cookie está nos headers
+        if (appToken && !headers['Cookie']) {
+            headers['Cookie'] = `app_token=${appToken}`;
+        }
+        
+        return cy.api({
+            method: 'GET',
+            url: `https://nemesys.nossafintech.com.br/Api/V1/QueryBalanceFgts/Get-List-Query-Active-By-Register?rowIni=${rowIni}&rowFim=${rowFim}&internalQuery=${internalQuery}`,
+            headers: headers
+        });
     });
 });
 
-Cypress.Commands.add('getOperationGetOperationPartenerById', (operationId) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: `/Api/V1/Operation/Get-Operation-Partener-By-Id/${operationId}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('getOperationGetByIdPartnerIntegration', (idOperation) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: `/Api/V1/Operation/Get-By-Id-Partner-Integration/${idOperation}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('postOperationOnlineHiring', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Operation/Online-Hiring',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('postOperationSimulationFGTS', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Operation/Simulation-FGTS',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('getOperationCheckAvailableBalance', (cpf, typeQuery) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: `/Api/V1/Operation/Check-Available-Balance?cpf=${cpf}&typeQuery=${typeQuery}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('postOperationPaymentResubmissionPartner', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Operation/Payment-Resubmission-Partner',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('postOperationGetOperationsAccompanimentByFilter', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Operation/Get-Operations-Accompaniment-By-Filter',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false,
-        timeout: 60000
-    });
-});
-
-Cypress.Commands.add('postQiClearQueryByCpf', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/Qi/Clear-Query-By-Cpf',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('deleteQiCancelOperationPartner', (idOperation) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'DELETE',
-        url: `/Api/V1/Qi/Cancel-Operation-Partner/${idOperation}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('postUserCreateUser', (body) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'POST',
-        url: '/Api/V1/User/Create-User',
-        body: body,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});
-
-Cypress.Commands.add('getUserGetByTypeUserSelected', (typeUser) => {
-    const token = localStorage.getItem('token') || cy.generateTokenAsAdmin();
-
-    return cy.request({
-        method: 'GET',
-        url: `/Api/V1/User/Get-By-Type-User-Selected?typeUser=${typeUser}`,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        },
-        failOnStatusCode: false
-    });
-});

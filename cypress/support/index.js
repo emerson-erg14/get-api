@@ -15,23 +15,24 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
-import './apiProdutosCommands'
-import './apiAgreementCommands'
-import './apiMarginCommands'
-import './apiAddressCommands'
-import './apiIndicationCommands'
-import './apiJ17Commands'
-import './apiQiCommands'
-import './apiQICommands'
-import './apiCelcoinCommands'
-import './apiFGTSCommands'
-import './apiINSSCommands'
-import './apiPortabilidadeCommands'
-import './apiUnicoCheckCommands'
 import './apiGeneralCommands'
+import './apiDigitacaoCommands'
 import './databaseCommands'
 import './appInsightsCommands'
+import './apiFgtsCommands'
 import '@bahmutov/cy-api/support'
 
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
+
+// Helper API sem plugin
+Cypress.Commands.add('api', (options) => {
+  const defaults = {
+    failOnStatusCode: false,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(Cypress.env('API_TOKEN') ? { Authorization: `Bearer ${Cypress.env('API_TOKEN')}` } : {})
+    }
+  }
+  return cy.request({ ...defaults, ...options })
+})
