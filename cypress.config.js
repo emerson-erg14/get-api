@@ -13,7 +13,7 @@ module.exports = defineConfig({
       '**/__image_snapshots__/*'
     ],
     supportFile: 'cypress/support/index.js',
-    baseUrl: process.env.CYPRESS_BASE_URL || 'https://nemesys.nossafintech.com.br',
+    baseUrl: process.env.API_BASE_URL || 'https://inss.hml.in.fintechdocorban.com.br',
     retries: { runMode: 2, openMode: 0 },
     setupNodeEvents(on, config) {
       // Configuração otimizada para evitar problemas com tsx loader
@@ -37,9 +37,9 @@ module.exports = defineConfig({
     }
   },
     env: {
-        login: process.env.APISUPERSIMPLES_USER,
-        password: process.env.APISUPERSIMPLES_PASSWORD,
-        swaggerUrl: process.env.SWAGGER_URL || 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
+        apiLoginUrl: process.env.API_LOGIN_URL || 'https://inss.hml.in.fintechdocorban.com.br',
+        apiBaseUrl: process.env.API_BASE_URL || 'https://inss.hml.in.fintechdocorban.com.br',
+      
     },
     video: true
 })

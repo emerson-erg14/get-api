@@ -1,5 +1,5 @@
 {
-  "baseUrl": "https://apisupersimples.azurewebsites.net",
+  "baseUrl": "https://inss.hml.in.fintechdocorban.com.br",
   "reporter": "cypress-multi-reporters",
   "reporterOptions": {
     "reporterEnabled": "mochawesome, mocha-junit-reporter",
