@@ -51,6 +51,7 @@ Cypress.Commands.add('getAllOperationTypesByGroupAndProducts', () => {
         }
         
         const headers = getDefaultHeaders(token);
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         
         // Garante que o cookie está nos headers
         if (appToken && !headers['Cookie']) {
@@ -58,8 +59,9 @@ Cypress.Commands.add('getAllOperationTypesByGroupAndProducts', () => {
         }
         
         return cy.api({
-            method: 'GET',
-            url: 'https://nemesys.nossafintech.com.br/Api/V1/OperationType/Get-All-By-Group-And-Products',
+            method: 'POST',
+            url: `${apiBaseUrl}/Api/V1/OperationType/Get-All-By-Group-And-Products`,
+            body: [],
             headers: headers
         });
     });
@@ -88,6 +90,7 @@ Cypress.Commands.add('getAllConfigurationSimulation', () => {
         }
         
         const headers = getDefaultHeaders(token);
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         
         // Garante que o cookie está nos headers
         if (appToken && !headers['Cookie']) {
@@ -96,7 +99,7 @@ Cypress.Commands.add('getAllConfigurationSimulation', () => {
         
         return cy.api({
             method: 'GET',
-            url: 'https://nemesys.nossafintech.com.br/Api/V1/ConfigurationSimulation/Get-All',
+            url: `${apiBaseUrl}/Api/V1/ConfigurationSimulation/Get-All`,
             headers: headers
         });
     });
@@ -125,6 +128,7 @@ Cypress.Commands.add('checkAvailableBalance', (cpf, typeQuery) => {
         }
         
         const headers = getDefaultHeaders(token);
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         
         // Garante que o cookie está nos headers
         if (appToken && !headers['Cookie']) {
@@ -133,7 +137,7 @@ Cypress.Commands.add('checkAvailableBalance', (cpf, typeQuery) => {
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Operation/Check-Available-Balance?cpf=${cpf}&typeQuery=${typeQuery}`,
+            url: `${apiBaseUrl}/Api/V1/Operation/Check-Available-Balance?cpf=${cpf}&typeQuery=${typeQuery}`,
             headers: headers
         });
     });
@@ -162,6 +166,7 @@ Cypress.Commands.add('getListQueryActiveByRegister', (rowIni, rowFim, internalQu
         }
         
         const headers = getDefaultHeaders(token);
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         
         // Garante que o cookie está nos headers
         if (appToken && !headers['Cookie']) {
@@ -170,7 +175,7 @@ Cypress.Commands.add('getListQueryActiveByRegister', (rowIni, rowFim, internalQu
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/QueryBalanceFgts/Get-List-Query-Active-By-Register?rowIni=${rowIni}&rowFim=${rowFim}&internalQuery=${internalQuery}`,
+            url: `${apiBaseUrl}/Api/V1/QueryBalanceFgts/Get-List-Query-Active-By-Register?rowIni=${rowIni}&rowFim=${rowFim}&internalQuery=${internalQuery}`,
             headers: headers
         });
     });

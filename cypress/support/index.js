@@ -20,6 +20,7 @@ import './apiDigitacaoCommands'
 import './databaseCommands'
 import './appInsightsCommands'
 import './apiFgtsCommands'
+import './apiFiltrosCommands'
 import '@bahmutov/cy-api/support'
 
 // Alternatively you can use CommonJS syntax:

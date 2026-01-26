@@ -32,90 +32,6 @@ const getDefaultHeaders = (token) => {
     return headers;
 };
 
-// Comando para fazer login e gerar token
-Cypress.Commands.add('loginDigitacao', () => {
-    return cy.api({
-        method: 'POST',
-        url: 'https://api.nossafintech.com.br/Api/V1/User/Login?saveLog=false',
-        body: {
-            "login": "arariwe.consultor",
-            "password": "Carbh@280100",
-        },
-        headers: {
-            'Accept': 'application/json, text/plain, */*',
-            'Content-Type': 'application/json'
-        }
-    }).then((response) => {
-        expect(response.status).to.eql(200);
-        expect(response.body).to.not.be.null;
-        expect(response.body.access_token).to.not.be.null;
-        expect(response.body.access_token).to.not.be.undefined;
-
-        // Armazena o token no localStorage e no Cypress.env
-        const token = response.body.access_token;
-        
-        // Log do token para debug (primeiros e últimos caracteres)
-        cy.log(`Token gerado: ${token.substring(0, 50)}...${token.substring(token.length - 20)}`);
-        cy.log(`Token completo armazenado no Cypress.env`);
-        
-        // Armazena no localStorage usando cy.window() para garantir que funcione
-        cy.window().then((win) => {
-            win.localStorage.setItem('token', token);
-        });
-        
-        // Armazena no Cypress.env
-        Cypress.env('token', token);
-        
-        // Verifica se há cookies na resposta e armazena o app_token se existir
-        let appToken = null;
-        
-        // Log de todos os headers para debug
-        cy.log('Headers da resposta do login:', JSON.stringify(response.headers));
-        
-        if (response.headers['set-cookie']) {
-            const cookies = Array.isArray(response.headers['set-cookie']) 
-                ? response.headers['set-cookie'] 
-                : [response.headers['set-cookie']];
-            cy.log('Cookies encontrados:', JSON.stringify(cookies));
-            const appTokenMatch = cookies.find(cookie => cookie && cookie.includes('app_token='));
-            if (appTokenMatch) {
-                appToken = appTokenMatch.split('app_token=')[1].split(';')[0];
-                Cypress.env('app_token', appToken);
-                cy.log(`Cookie app_token capturado do header: ${appToken}`);
-            }
-        }
-        
-        // Também tenta pegar cookies do navegador
-        cy.getCookies().then((cookies) => {
-            cy.log('Cookies do navegador:', JSON.stringify(cookies));
-            const appTokenCookie = cookies.find(cookie => cookie.name === 'app_token');
-            if (appTokenCookie) {
-                appToken = appTokenCookie.value;
-                Cypress.env('app_token', appToken);
-                cy.log(`Cookie app_token capturado do navegador: ${appToken}`);
-            }
-            
-            // Se não encontrou o cookie, loga um aviso
-            if (!appToken) {
-                cy.log('AVISO: Cookie app_token não foi encontrado na resposta do login');
-            }
-        });
-        
-        // Log da resposta completa para debug
-        cy.log('Resposta do login:', JSON.stringify({
-            status: response.status,
-            authenticated: response.body.authenticated,
-            hasToken: !!response.body.access_token,
-            tokenLength: response.body.access_token ? response.body.access_token.length : 0
-        }));
-        
-        cy.log('Token armazenado com sucesso');
-        
-        // Retorna o token para uso em outras funções
-        return cy.wrap(token);
-    });
-});
-
 // Comando para obter indicadores por parceiro
 Cypress.Commands.add('getIndicatorsByPartner', (status) => {
     return cy.window().then((win) => {
@@ -123,11 +39,12 @@ Cypress.Commands.add('getIndicatorsByPartner', (status) => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Register/Get-Indicators-By-Partner?status=${status}`,
+            url: `${apiBaseUrl}/Api/V1/Register/Get-Indicators-By-Partner?status=${status}`,
             headers: headers
         });
     });
@@ -171,10 +88,11 @@ Cypress.Commands.add('getAllByGroupAndProducts', (bodyJson) => {
         
         // Garante que o body seja enviado como JSON (array será serializado automaticamente)
         const bodyToSend = bodyJson;
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         
         return cy.api({
             method: 'POST',
-            url: 'https://nemesys.nossafintech.com.br/api/Api/V1/OperationType/Get-All-By-Group-And-Products',
+            url: `${apiBaseUrl}/Api/V1/OperationType/Get-All-By-Group-And-Products`,
             body: bodyToSend,
             headers: headers
         }).then((response) => {
@@ -195,11 +113,12 @@ Cypress.Commands.add('getAllCommissionTableByIdOperation', (idOperation) => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Operation/Get-All-Commission-Table-By-Id-Operation/${idOperation}`,
+            url: `${apiBaseUrl}/Api/V1/Operation/Get-All-Commission-Table-By-Id-Operation/${idOperation}`,
             headers: headers
         });
     });
@@ -212,11 +131,12 @@ Cypress.Commands.add('getAllBanksByIdTypeOperation', (idTypeOperation) => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Bank/Get-All-By-Id-Type-Operation?idTypeOperation=${idTypeOperation}`,
+            url: `${apiBaseUrl}/Api/V1/Bank/Get-All-By-Id-Type-Operation?idTypeOperation=${idTypeOperation}`,
             headers: headers
         });
     });
@@ -229,11 +149,12 @@ Cypress.Commands.add('getByCpfCorban', (cpf) => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Register/Get-By-Cpf-Corban/${cpf}`,
+            url: `${apiBaseUrl}/Api/V1/Register/Get-By-Cpf-Corban/${cpf}`,
             headers: headers
         });
     });
@@ -246,11 +167,12 @@ Cypress.Commands.add('getAllBanks', () => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: 'https://nemesys.nossafintech.com.br/Api/V1/Bank/Get-All',
+            url: `${apiBaseUrl}/Api/V1/Bank/Get-All`,
             headers: headers
         });
     });
@@ -263,11 +185,12 @@ Cypress.Commands.add('verifyTacElegible', (cpf) => {
         expect(token).to.not.be.null;
         expect(token).to.not.be.undefined;
         
+        const apiBaseUrl = Cypress.env('apiBaseUrl') || 'https://api.nossafintech.com.br';
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `https://nemesys.nossafintech.com.br/Api/V1/Qi/Verify-Tac-Elegible?cpf=${cpf}`,
+            url: `${apiBaseUrl}/Api/V1/Qi/Verify-Tac-Elegible?cpf=${cpf}`,
             headers: headers
         });
     });
