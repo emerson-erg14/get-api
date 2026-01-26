@@ -1,5 +1,5 @@
 {
-  "baseUrl": "https://inss.hml.in.fintechdocorban.com.br",
+  "baseUrl": "https://api.nossafintech.com.br",
   "reporter": "cypress-multi-reporters",
   "reporterOptions": {
     "reporterEnabled": "mochawesome, mocha-junit-reporter",
@@ -9,7 +9,7 @@
       "overwrite": true,
       "html": true,
       "json": true,
-      "reportTitle": "Testes de API - 12 Cenários",
+      "reportTitle": "Testes de API - Digitação, Filtros e AppInsights",
       "reportPageTitle": "Relatório de Testes API"
     },
     "mochaJunitReporterReporterOptions": {
@@ -19,8 +19,8 @@
       "testCaseSwitchClassnameAndName": true,
       "includePending": true,
       "properties": {
-        "totalTests": 12,
-        "testSuites": ["Agreement", "Address", "Margin", "Swagger"]
+        "totalTests": 0,
+        "testSuites": ["Digitacao", "Filtros", "AppInsights"]
       }
     }
   }
