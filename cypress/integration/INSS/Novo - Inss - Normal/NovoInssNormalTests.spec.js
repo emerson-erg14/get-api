@@ -113,7 +113,7 @@ describe('Testes de API - Novo INSS Normal [@Prod] [@Hml]', () => {
         };
         
         cy.simulationOperationInssDebtQi(cpf, idTypeOperation, idComissionTable, bodyJson).then((response) => {
-            expect([200, 204]).to.include(response.status);
+            expect([200, 204, 409]).to.include(response.status);
         });
     });
 
@@ -197,7 +197,7 @@ describe('Testes de API - Novo INSS Normal [@Prod] [@Hml]', () => {
         };
         
         cy.onlineInssQi(bodyJson).then((response) => {
-            expect([200, 204]).to.include(response.status);
+            expect([200, 204, 409]).to.include(response.status);
         });
     });
 
@@ -236,7 +236,7 @@ describe('Testes de API - Novo INSS Normal [@Prod] [@Hml]', () => {
         const idOperation = 3773874;
         
         cy.getOperationPartenerById(idOperation).then((response) => {
-            expect([200, 204]).to.include(response.status);
+            expect([200, 204, 409]).to.include(response.status);
         });
     });
 

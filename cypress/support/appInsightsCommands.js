@@ -62,7 +62,8 @@ Cypress.Commands.add('sendTestResultToAppInsights', (testResult) => {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(telemetryData),
-        failOnStatusCode: false
+        failOnStatusCode: false,
+        timeout: 60000
     }).then((response) => {
         cy.log(`📊 Test result sent to Application Insights: ${testName} - ${status} (Status: ${response.status})`);
     });
@@ -119,7 +120,8 @@ Cypress.Commands.add('sendTestSuiteResultToAppInsights', (suiteResult) => {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(telemetryData),
-        failOnStatusCode: false
+        failOnStatusCode: false,
+        timeout: 60000
     }).then((response) => {
         cy.log(`📊 Test suite result sent to Application Insights: ${suiteName} - ${passedTests}/${totalTests} passed (Status: ${response.status})`);
     });

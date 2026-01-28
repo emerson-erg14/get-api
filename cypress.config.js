@@ -25,6 +25,8 @@ module.exports = defineConfig({
     supportFile: 'cypress/support/index.js',
     baseUrl: process.env.API_BASE_URL || 'https://api.nossafintech.com.br',
     retries: { runMode: 1, openMode: 0 },
+    defaultCommandTimeout: 30000,
+    requestTimeout: 60000,
     setupNodeEvents(on, config) {
       // Configuração otimizada para evitar problemas com tsx loader
       on('before:browser:launch', (browser, launchOptions) => {

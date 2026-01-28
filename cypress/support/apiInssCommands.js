@@ -88,6 +88,13 @@ Cypress.Commands.add('simulationOperationInssDebtQi', (cpf, idTypeOperation, idC
             url: `${nemesysUrl}/Api/V1/Qi/Simulation-Operation-Inss-Debt?cpf=${cpf}&idTypeOperation=${idTypeOperation}&idComissionTable=${idComissionTable}`,
             body: bodyJson,
             headers: headers
+        }).then((response) => {
+            // Log da resposta para debug
+            console.log(`📥 Response status: ${response.status}`);
+            if (response.status !== 200 && response.status !== 204) {
+                console.log(`📥 Response body: ${JSON.stringify(response.body).substring(0, 500)}`);
+            }
+            return response;
         });
     });
 });
@@ -104,6 +111,13 @@ Cypress.Commands.add('onlineInssQi', (bodyJson) => {
             url: `${nemesysUrl}/Api/V1/Qi/Online-Inss`,
             body: bodyJson,
             headers: headers
+        }).then((response) => {
+            // Log da resposta para debug
+            console.log(`📥 Response status: ${response.status}`);
+            if (response.status !== 200 && response.status !== 204) {
+                console.log(`📥 Response body: ${JSON.stringify(response.body).substring(0, 500)}`);
+            }
+            return response;
         });
     });
 });
@@ -173,14 +187,20 @@ Cypress.Commands.add('getPortabilityDataOperationByIdOperation', (idOperation) =
 Cypress.Commands.add('getOperationPartenerById', (idOperation) => {
     return cy.window().then((win) => {
         const token = getToken(win);
-        
-        const nemesysUrlHml = Cypress.env('nemesysUrlHml') || 'https://nemesys.hml.nossafintech.com.br/api';
+        const nemesysUrl = getBaseUrl('nemesys');
         const headers = getDefaultHeaders(token);
         
         return cy.api({
             method: 'GET',
-            url: `${nemesysUrlHml}/Api/V1/Operation/Get-Operation-Partener-By-Id/${idOperation}`,
+            url: `${nemesysUrl}/Api/V1/Operation/Get-Operation-Partener-By-Id/${idOperation}`,
             headers: headers
+        }).then((response) => {
+            // Log da resposta para debug
+            console.log(`📥 Response status: ${response.status}`);
+            if (response.status !== 200 && response.status !== 204) {
+                console.log(`📥 Response body: ${JSON.stringify(response.body).substring(0, 500)}`);
+            }
+            return response;
         });
     });
 });
@@ -299,11 +319,25 @@ Cypress.Commands.add('onlineHiringPortabilityRefinancing', (bodyJson) => {
         const nemesysUrl = getBaseUrl('nemesys');
         const headers = getDefaultHeaders(token);
         
+        // Log para debug: verificar se o body está sendo serializado corretamente
+        const bodyString = JSON.stringify(bodyJson);
+        cy.log(`📤 Body size: ${bodyString.length} characters`);
+        cy.log(`📤 Base64 length: ${bodyJson.Documents?.[0]?.base64?.length || 0} characters`);
+        cy.log(`📤 Cookie header: ${headers['Cookie'] || 'NOT FOUND'}`);
+        
         return cy.api({
             method: 'POST',
             url: `${nemesysUrl}/Api/V1/Qi/Online-Hiring-Portability-Refinancing`,
             body: bodyJson,
-            headers: headers
+            headers: headers,
+            timeout: 100000
+        }).then((response) => {
+            // Log da resposta para debug - usando console.log para evitar mistura async/sync
+            console.log(`📥 Response status: ${response.status}`);
+            if (response.status !== 200 && response.status !== 204) {
+                console.log(`📥 Response body: ${JSON.stringify(response.body).substring(0, 500)}`);
+            }
+            return response;
         });
     });
 });

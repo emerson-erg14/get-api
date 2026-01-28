@@ -25,8 +25,8 @@ function getDefaultHeaders(token, options = {}) {
         'Accept-Encoding': 'gzip, deflate, br'
     };
     
-    // Adiciona cookie app_token se fornecido ou se existir no Cypress.env
-    let appToken = options.appToken || Cypress.env('app_token');
+    // Adiciona cookie app_token se fornecido, se existir no Cypress.env, ou usa valor padrão
+    let appToken = options.appToken || Cypress.env('app_token') || 'a8f5f167-f44e-4c21-9a3b-8c7d6e9f0a1b';
     
     if (appToken) {
         headers['Cookie'] = `app_token=${appToken}`;

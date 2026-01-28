@@ -32,6 +32,7 @@ import '@bahmutov/cy-api/support'
 Cypress.Commands.add('api', (options) => {
   const defaults = {
     failOnStatusCode: false,
+    timeout: 60000,
     headers: {
       'Content-Type': 'application/json',
       ...(Cypress.env('API_TOKEN') ? { Authorization: `Bearer ${Cypress.env('API_TOKEN')}` } : {})

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="14.027" tests="14" failures="3">
+  <testsuite name="Root Suite" timestamp="2026-01-28T19:18:47" tests="0" file="cypress\integration\Antares\Usuario\UsuarioTests.spec.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Testes de API - Antares Usuario [@Prod]" timestamp="2026-01-28T19:18:47" tests="14" time="14.020" failures="3">
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter registro por parâmetros" time="1.019" classname="Deve obter registro por parâmetros">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter registro por ID" time="0.510" classname="Deve obter registro por ID">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter usuários paginados" time="1.364" classname="Deve obter usuários paginados">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter registro por filtro" time="0.757" classname="Deve obter registro por filtro">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter registro por filtro geral" time="0.742" classname="Deve obter registro por filtro geral">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve atualizar usuário interno" time="0.695" classname="Deve atualizar usuário interno">
+      <failure message="expected [ 200, 204 ] to include 500" type="AssertionError"><![CDATA[AssertionError: expected [ 200, 204 ] to include 500
+    at Context.eval (webpack://cypress-api/./cypress/integration/Antares/Usuario/UsuarioTests.spec.js:66:34)
+    at getRet (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121565:20)
+    at tryCatcher (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:1777:23)
+    at Promise.attempt.Promise.try (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:4285:29)
+    at Context.thenFn (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121576:66)
+    at Context.then (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121827:21)]]></failure>
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter todos os tipos de requisição de registro" time="0.734" classname="Deve obter todos os tipos de requisição de registro">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter todos os grupos de requisição" time="0.546" classname="Deve obter todos os grupos de requisição">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter registro por parâmetros (nome)" time="0.981" classname="Deve obter registro por parâmetros (nome)">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve obter detalhes de edição por login" time="0.605" classname="Deve obter detalhes de edição por login">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve fazer login e validar token" time="0.860" classname="Deve fazer login e validar token">
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve adicionar usuário interno" time="0.773" classname="Deve adicionar usuário interno">
+      <failure message="expected [ 200, 204 ] to include 409" type="AssertionError"><![CDATA[AssertionError: expected [ 200, 204 ] to include 409
+    at Context.eval (webpack://cypress-api/./cypress/integration/Antares/Usuario/UsuarioTests.spec.js:128:34)
+    at getRet (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121565:20)
+    at tryCatcher (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:1777:23)
+    at Promise.attempt.Promise.try (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:4285:29)
+    at Context.thenFn (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121576:66)
+    at Context.then (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121827:21)]]></failure>
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve fazer login com usuário criado e validar token" time="0.934" classname="Deve fazer login com usuário criado e validar token">
+      <failure message="expected [ 200, 204 ] to include 401" type="AssertionError"><![CDATA[AssertionError: expected [ 200, 204 ] to include 401
+    at Context.eval (webpack://cypress-api/./cypress/integration/Antares/Usuario/UsuarioTests.spec.js:142:34)
+    at getRet (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121565:20)
+    at tryCatcher (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:1777:23)
+    at Promise.attempt.Promise.try (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:4285:29)
+    at Context.thenFn (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121576:66)
+    at Context.then (https://api.nossafintech.com.br/__cypress/runner/cypress_runner.js:121827:21)]]></failure>
+    </testcase>
+    <testcase name="Testes de API - Antares Usuario [@Prod] Deve deletar usuário interno" time="0.661" classname="Deve deletar usuário interno">
+    </testcase>
+  </testsuite>
+</testsuites>
