@@ -1,17 +1,28 @@
-# Azure DevOps Pipeline OTIMIZADO para Testes de API com Cypress
-# Total de cenários de teste: 16 (incluindo 3 testes de validação do Swagger)
+# Azure DevOps Pipeline para Testes de API com Cypress
+
+parameters:
+  - name: environment
+    displayName: 'Ambiente de Execução'
+    type: string
+    default: 'Prod'
+    values:
+      - Prod
+      - Hml
 
 trigger:
   branches:
     include:
       - main
-    
 
 variables:
-  # Variáveis de ambiente para a API
-  CYPRESS_BASE_URL: 'https://api.hml.nossafintech.com.br'
-  
-  # URL do Swagger - pode ser sobrescrita via variável de pipeline
+  CYPRESS_TAG: ${{ parameters.environment }}
+  API_BASE_URL: 'https://api.nossafintech.com.br'
+  API_LOGIN_URL: 'https://api.nossafintech.com.br'
+  API_BASE_URL_HML: 'https://api.hml.nossafintech.com.br'
+  API_LOGIN_URL_HML: 'https://api.hml.nossafintech.com.br'
+  NEMESYS_URL_PROD: 'https://nemesys.nossafintech.com.br/api'
+  NEMESYS_URL_HML: 'https://nemesys.hml.nossafintech.com.br/api'
+  ANTARES_URL_PROD: 'https://antares.fintechdocorban.com.br/api'
   SWAGGER_URL: 'https://api.nossafintech.com.br/swagger/v1/swagger.json'
 
 pool:
@@ -34,13 +45,9 @@ steps:
 
 - script: |
     echo "🔍 Configurações do Pipeline:"
-    echo "Base URL: $(CYPRESS_BASE_URL)"
+    echo "Tag: $(CYPRESS_TAG)"
+    echo "API Base URL: $(API_BASE_URL)"
     echo "Swagger URL: $(SWAGGER_URL)"
-    echo "Total de cenários esperados: 16"
-    echo "  - Digitação: 8 cenários"
-    echo "  - FGTS: 5 cenários"
-    echo "  - Swagger: 3 cenários"
-    echo "  - Total: 16 cenários"
   displayName: 'Exibir Configurações'
 
 - script: npm ci --prefer-offline --no-audit
@@ -49,16 +56,33 @@ steps:
 - script: npx cypress verify
   displayName: 'Verificar Instalação do Cypress'
 
-# Execução otimizada dos testes
 - script: |
-    echo "🧪 Executando todos os testes de API..."
-    echo "Incluindo validação do Swagger: $(SWAGGER_URL)"
-    npx cypress run --browser electron --headless --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false,defaultCommandTimeout=10000,requestTimeout=15000,responseTimeout=15000
-  displayName: 'Executar Testes Cypress (16 cenários) - OTIMIZADO'
+    echo "🧪 Executando testes de API..."
+    if "%CYPRESS_TAG%"=="Hml" (
+      npm run test:inss:hml
+    ) else (
+      npm run test:prod
+    )
+  displayName: 'Executar Testes Cypress - ${{ parameters.environment }}'
   env:
-    CYPRESS_BASE_URL: $(CYPRESS_BASE_URL)
+    CYPRESS_TAG: $(CYPRESS_TAG)
     APISUPERSIMPLES_USER: $(APISUPERSIMPLES_USER)
     APISUPERSIMPLES_PASSWORD: $(APISUPERSIMPLES_PASSWORD)
+    API_BASE_URL: $(API_BASE_URL)
+    API_LOGIN_URL: $(API_LOGIN_URL)
+    API_BASE_URL_HML: $(API_BASE_URL_HML)
+    API_LOGIN_URL_HML: $(API_LOGIN_URL_HML)
+    NEMESYS_URL_PROD: $(NEMESYS_URL_PROD)
+    NEMESYS_URL_HML: $(NEMESYS_URL_HML)
+    ANTARES_URL_PROD: $(ANTARES_URL_PROD)
+    ANTARES_LOGIN: $(ANTARES_LOGIN)
+    ANTARES_PASSWORD: $(ANTARES_PASSWORD)
+    ANTARES_IP_USER: $(ANTARES_IP_USER)
+    ANTARES_LATITUDE: $(ANTARES_LATITUDE)
+    ANTARES_LONGITUDE: $(ANTARES_LONGITUDE)
+    IP_USER: $(IP_USER)
+    LATITUDE: $(LATITUDE)
+    LONGITUDE: $(LONGITUDE)
     SWAGGER_URL: $(SWAGGER_URL)
 
 - task: PublishTestResults@2
@@ -67,7 +91,7 @@ steps:
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: 'cypress/results/test-results.xml'
-    testRunTitle: 'Testes de API - 16 Cenários'
+    testRunTitle: 'Testes de API - ${{ parameters.environment }}'
     mergeTestResults: true
     publishRunAttachments: true
 
@@ -99,11 +123,5 @@ steps:
     ) else (
       echo "❌ Relatório XML não encontrado"
     )
-    
-    echo ""
-    echo "🔗 URLs importantes:"
-    echo "API Base: $(CYPRESS_BASE_URL)"
-    echo "Swagger Validado: $(SWAGGER_URL)"
-    echo "Validator URL: https://validator.swagger.io/validator/debug?url=$(SWAGGER_URL)"
   displayName: 'Resumo Final'
   condition: always()

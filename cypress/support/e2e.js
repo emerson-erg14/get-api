@@ -16,7 +16,7 @@
 // Import commands.js using ES2015 syntax:
 import './commands'
 import './apiGeneralCommands'
-import './apiDigitacaoCommands'
+import './apiFgtsCommands'
 import './databaseCommands'
 import './appInsightsCommands'
 import '@bahmutov/cy-api/support'

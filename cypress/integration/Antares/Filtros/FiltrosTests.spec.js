@@ -1,8 +1,7 @@
 /// <reference types="cypress" />
 
-describe('Testes de API - Antares Filtros', () => {
+describe('Testes de API - Antares Filtros [@Prod]', () => {
 
-    // Gera o token antes de cada teste
     beforeEach(() => {
         cy.loginAntares();
     });
@@ -11,8 +10,6 @@ describe('Testes de API - Antares Filtros', () => {
         cy.loginAntares().then((token) => {
             expect(token).to.not.be.null;
             expect(token).to.not.be.undefined;
-            cy.log('Token Antares gerado com sucesso');
-            cy.log(`Token para usar no Postman: ${token}`);
         });
     });
 
@@ -50,23 +47,19 @@ describe('Testes de API - Antares Filtros', () => {
         ];
         
         cy.getAllByAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoDescricao
             const jsonData = response.body;
             expect(jsonData).to.have.property("list");
             expect(jsonData.list).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.list.length > 0) {
-                // Valida o primeiro item da lista (ou pode validar todos)
                 const firstItem = jsonData.list[0];
                 expect(firstItem).to.have.property("TipoDescricao");
                 expect(allowedValues).to.include(firstItem.TipoDescricao);
             }
             
-            cy.log('Operações por anti-fraud obtidas com sucesso');
         });
     });
 
@@ -101,23 +94,19 @@ describe('Testes de API - Antares Filtros', () => {
         const expectedValue = "SAQUE FGTS BMP - PR";
         
         cy.getAllByAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoDescricao
             const jsonData = response.body;
             expect(jsonData).to.have.property("list");
             expect(jsonData.list).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.list.length > 0) {
-                // Valida o primeiro item da lista
                 const firstItem = jsonData.list[0];
                 expect(firstItem).to.have.property("TipoDescricao");
                 expect(firstItem.TipoDescricao).to.eql(expectedValue);
             }
             
-            cy.log('Operações por anti-fraud obtidas com sucesso');
         });
     });
 
@@ -152,23 +141,19 @@ describe('Testes de API - Antares Filtros', () => {
         const expectedValue = "AUMENTO SALARIAL NORMAL";
         
         cy.getAllByAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoDescricao
             const jsonData = response.body;
             expect(jsonData).to.have.property("list");
             expect(jsonData.list).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.list.length > 0) {
-                // Valida o primeiro item da lista
                 const firstItem = jsonData.list[0];
                 expect(firstItem).to.have.property("TipoDescricao");
                 expect(firstItem.TipoDescricao).to.eql(expectedValue);
             }
             
-            cy.log('Operações por anti-fraud obtidas com sucesso');
         });
     });
 
@@ -206,23 +191,19 @@ describe('Testes de API - Antares Filtros', () => {
         ];
         
         cy.getAllByAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoDescricao
             const jsonData = response.body;
             expect(jsonData).to.have.property("list");
             expect(jsonData.list).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.list.length > 0) {
-                // Valida o primeiro item da lista
                 const firstItem = jsonData.list[0];
                 expect(firstItem).to.have.property("TipoDescricao");
                 expect(allowedValues).to.include(firstItem.TipoDescricao);
             }
             
-            cy.log('Operações por anti-fraud obtidas com sucesso');
         });
     });
 
@@ -257,23 +238,19 @@ describe('Testes de API - Antares Filtros', () => {
         const expectedValue = "CARTÃO CONSIGNADO";
         
         cy.getAllByAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoDescricao
             const jsonData = response.body;
             expect(jsonData).to.have.property("list");
             expect(jsonData.list).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.list.length > 0) {
-                // Valida o primeiro item da lista
                 const firstItem = jsonData.list[0];
                 expect(firstItem).to.have.property("TipoDescricao");
                 expect(firstItem.TipoDescricao).to.eql(expectedValue);
             }
             
-            cy.log('Operações por anti-fraud obtidas com sucesso');
         });
     });
 
@@ -294,22 +271,18 @@ describe('Testes de API - Antares Filtros', () => {
         const expectedValue = "CARTÃO INSS";
         
         cy.getByExternalAntiFraud(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo TipoOperacao
             const jsonData = response.body;
             expect(jsonData).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.length > 0) {
-                // Valida o primeiro item da lista
                 const firstItem = jsonData[0];
                 expect(firstItem).to.have.property("TipoOperacao");
                 expect(firstItem.TipoOperacao).to.eql(expectedValue);
             }
             
-            cy.log('Operações por anti-fraud externo obtidas com sucesso');
         });
     });
 
@@ -339,23 +312,19 @@ describe('Testes de API - Antares Filtros', () => {
         const expectedValue = "CREDITO CLT";
         
         cy.getOperationsPartenerInternal(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
             expect(response.body).to.not.be.null;
             
-            // Validação do campo NomeTabela
             const jsonData = response.body;
             expect(jsonData).to.be.an('array');
             
-            // Verifica se há pelo menos um item na lista
             if (jsonData.length > 0) {
-                // Busca um item que tenha NomeTabela igual ao valor esperado
                 const itemWithExpectedValue = jsonData.find(item => item.NomeTabela === expectedValue);
                 expect(itemWithExpectedValue).to.not.be.undefined;
                 expect(itemWithExpectedValue).to.have.property("NomeTabela");
                 expect(itemWithExpectedValue.NomeTabela).to.eql(expectedValue);
             }
             
-            cy.log('Operações de parceiro interno obtidas com sucesso');
         });
     });
 

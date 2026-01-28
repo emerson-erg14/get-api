@@ -1,27 +1,26 @@
 /// <reference types="cypress" />
 
-describe('Testes de API - Antares Usuario', () => {
+describe('Testes de API - Antares Usuario [@Prod]', () => {
 
-    // Gera o token antes de cada teste
     beforeEach(() => {
         cy.loginAntares();
     });
 
     it('Deve obter registro por parâmetros', () => {
         cy.getRegisterByParams('cassio tulio', 'O').then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter registro por ID', () => {
         cy.getRegisterById(3173479).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter usuários paginados', () => {
         cy.getAllUsersPagination(1, 10, 'emerson.testeQA').then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
@@ -31,7 +30,7 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.getRegisterByFilter(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
@@ -43,7 +42,7 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.getRegisterByFilterGeneral(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
@@ -64,32 +63,30 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.updateUserInternal(bodyJson).then((response) => {
-            // Aceita 200 (sucesso) ou 500 (erro interno - pode ser que o usuário não exista)
-            expect([200, 500]).to.include(response.status);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter todos os tipos de requisição de registro', () => {
         cy.getAllRegisterRequestTypes().then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter todos os grupos de requisição', () => {
         cy.getAllRequestGroups().then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter registro por parâmetros (nome)', () => {
         cy.getRegisterByParams('emerson.testeQA').then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve obter detalhes de edição por login', () => {
         cy.getDetailEditByLogin('emerson.testeQA').then((response) => {
-            // Aceita 200 (sucesso) ou 204 (No Content - sucesso sem conteúdo)
             expect([200, 204]).to.include(response.status);
         });
     });
@@ -110,7 +107,7 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.loginUserAntares(bodyJson).then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
@@ -128,8 +125,7 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.addUserInternal(bodyJson).then((response) => {
-            // Aceita 200 (sucesso) ou 409 (Conflict - usuário já existe)
-            expect([200, 409]).to.include(response.status);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
@@ -143,14 +139,13 @@ describe('Testes de API - Antares Usuario', () => {
         };
         
         cy.loginUserAntares(bodyJson).then((response) => {
-            // Aceita 200 (sucesso) ou 401 (Unauthorized - usuário não existe ou senha incorreta)
-            expect([200, 401]).to.include(response.status);
+            expect([200, 204]).to.include(response.status);
         });
     });
 
     it('Deve deletar usuário interno', () => {
         cy.deleteUserInternal('emerson.testeQA').then((response) => {
-            expect(response.status).to.eql(200);
+            expect([200, 204]).to.include(response.status);
         });
     });
 

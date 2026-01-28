@@ -6,6 +6,10 @@
   "scripts": {
     "test": "cypress run",
     "test:headless": "cypress run --browser electron --headless",
+    "test:prod": "cross-env CYPRESS_TAG=Prod cypress run --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false",
+    "test:hml": "cross-env CYPRESS_TAG=Hml cypress run --spec \"cypress/integration/INSS/**/*.spec.js\"",
+    "test:inss:prod": "cross-env CYPRESS_TAG=Prod cypress run --spec \"cypress/integration/INSS/**/*.spec.js\"",
+    "test:inss:hml": "cross-env CYPRESS_TAG=Hml cypress run --spec \"cypress/integration/INSS/**/*.spec.js\" --reporter mocha-junit-reporter --reporter-options mochaFile=cypress/results/test-results.xml --config video=false",
     "test:swagger": "node scripts/run-tests-with-swagger.js",
     "test:swagger:custom": "node scripts/run-tests-with-swagger.js",
     "posttest": "npm run combine-reports && npm run generate-report",
@@ -21,6 +25,7 @@
   "license": "ISC",
   "devDependencies": {
     "@bahmutov/cy-api": "^1.4.3",
+    "cross-env": "^10.1.0",
     "cypress": "^15.2.0",
     "cypress-multi-reporters": "^1.6.4",
     "mocha": "^8.4.0",

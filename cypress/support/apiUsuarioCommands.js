@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+const { getToken, getBaseUrl } = require('./headers');
 
 // Função auxiliar para gerar Request-Id único
 const generateRequestId = () => {
@@ -43,11 +44,9 @@ const getAntaresHeaders = (token, includeContentType = false) => {
 // Comando para obter registro por parâmetros
 Cypress.Commands.add('getRegisterByParams', (name, tipoCadastro = null) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         let queryParams = `name=${encodeURIComponent(name)}`;
         if (tipoCadastro) {
@@ -65,11 +64,9 @@ Cypress.Commands.add('getRegisterByParams', (name, tipoCadastro = null) => {
 // Comando para obter registro por ID
 Cypress.Commands.add('getRegisterById', (id) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'GET',
@@ -82,11 +79,9 @@ Cypress.Commands.add('getRegisterById', (id) => {
 // Comando para obter usuários paginados
 Cypress.Commands.add('getAllUsersPagination', (initRow, endRow, login) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         const queryParams = `initRow=${initRow}&endRow=${endRow}&login=${login}`;
         
@@ -101,11 +96,9 @@ Cypress.Commands.add('getAllUsersPagination', (initRow, endRow, login) => {
 // Comando para obter registro por filtro
 Cypress.Commands.add('getRegisterByFilter', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'POST',
@@ -119,11 +112,9 @@ Cypress.Commands.add('getRegisterByFilter', (bodyJson) => {
 // Comando para obter registro por filtro (outro endpoint)
 Cypress.Commands.add('getRegisterByFilterGeneral', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'POST',
@@ -137,11 +128,9 @@ Cypress.Commands.add('getRegisterByFilterGeneral', (bodyJson) => {
 // Comando para atualizar usuário interno
 Cypress.Commands.add('updateUserInternal', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'POST',
@@ -155,11 +144,9 @@ Cypress.Commands.add('updateUserInternal', (bodyJson) => {
 // Comando para obter todos os tipos de requisição de registro
 Cypress.Commands.add('getAllRegisterRequestTypes', () => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'GET',
@@ -172,11 +159,9 @@ Cypress.Commands.add('getAllRegisterRequestTypes', () => {
 // Comando para obter todos os grupos de requisição
 Cypress.Commands.add('getAllRequestGroups', () => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'GET',
@@ -189,11 +174,9 @@ Cypress.Commands.add('getAllRequestGroups', () => {
 // Comando para obter detalhes de edição por login
 Cypress.Commands.add('getDetailEditByLogin', (login) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'GET',
@@ -206,11 +189,9 @@ Cypress.Commands.add('getDetailEditByLogin', (login) => {
 // Comando para fazer login (validação de token)
 Cypress.Commands.add('loginUserAntares', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'POST',
@@ -224,11 +205,9 @@ Cypress.Commands.add('loginUserAntares', (bodyJson) => {
 // Comando para adicionar usuário interno
 Cypress.Commands.add('addUserInternal', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'POST',
@@ -242,11 +221,9 @@ Cypress.Commands.add('addUserInternal', (bodyJson) => {
 // Comando para deletar usuário interno
 Cypress.Commands.add('deleteUserInternal', (login) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
+        const token = getToken(win, 'antares');
         
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
+        const antaresUrl = getBaseUrl('antares');
         
         return cy.api({
             method: 'DELETE',

@@ -9,7 +9,7 @@
       "overwrite": true,
       "html": true,
       "json": true,
-      "reportTitle": "Testes de API - Digitação, Filtros e AppInsights",
+      "reportTitle": "Testes de API - FGTS, Filtros e AppInsights",
       "reportPageTitle": "Relatório de Testes API"
     },
     "mochaJunitReporterReporterOptions": {
@@ -20,7 +20,7 @@
       "includePending": true,
       "properties": {
         "totalTests": 0,
-        "testSuites": ["Digitacao", "Filtros", "AppInsights"]
+        "testSuites": ["FGTS", "Filtros", "AppInsights"]
       }
     }
   }

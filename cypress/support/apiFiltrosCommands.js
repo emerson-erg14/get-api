@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+const { getToken, getBaseUrl } = require('./headers');
 
 // Função auxiliar para gerar headers padrão do Antares
 const getAntaresHeaders = (token) => {
@@ -26,13 +27,8 @@ const getAntaresHeaders = (token) => {
 // Comando para obter todas as operações por anti-fraud
 Cypress.Commands.add('getAllByAntiFraud', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
-        expect(token).to.not.be.undefined;
-        
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
-        expect(antaresUrl).to.not.be.undefined;
+        const token = getToken(win, 'antares');
+        const antaresUrl = getBaseUrl('antares');
         
         // Gera um Request-Id único no formato do Postman
         const generateRequestId = () => {
@@ -79,13 +75,8 @@ Cypress.Commands.add('getAllByAntiFraud', (bodyJson) => {
 // Comando para obter operações por anti-fraud externo
 Cypress.Commands.add('getByExternalAntiFraud', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
-        expect(token).to.not.be.undefined;
-        
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
-        expect(antaresUrl).to.not.be.undefined;
+        const token = getToken(win, 'antares');
+        const antaresUrl = getBaseUrl('antares');
         
         // Gera um Request-Id único no formato do Postman
         const generateRequestId = () => {
@@ -132,13 +123,8 @@ Cypress.Commands.add('getByExternalAntiFraud', (bodyJson) => {
 // Comando para obter operações de parceiro interno
 Cypress.Commands.add('getOperationsPartenerInternal', (bodyJson) => {
     return cy.window().then((win) => {
-        const token = Cypress.env('token_antares');
-        expect(token).to.not.be.null;
-        expect(token).to.not.be.undefined;
-        
-        const antaresUrl = Cypress.env('antaresUrlProd');
-        expect(antaresUrl).to.not.be.null;
-        expect(antaresUrl).to.not.be.undefined;
+        const token = getToken(win, 'antares');
+        const antaresUrl = getBaseUrl('antares');
         
         // Gera um Request-Id único no formato do Postman
         const generateRequestId = () => {

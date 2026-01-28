@@ -4,7 +4,7 @@ import './appInsightsCommands.js';
 /// <reference types="cypress" />
 
 // Comando para fazer login e gerar token do Nemesys
-Cypress.Commands.add('loginDigitacao', () => {
+Cypress.Commands.add('loginFgts', () => {
     const apiLoginUrl = Cypress.env('apiLoginUrl') || 'https://api.nossafintech.com.br';
     const login = Cypress.env('login') || 'arariwe.consultor';
     const password = Cypress.env('password') || 'Carbh@280100';
@@ -87,6 +87,68 @@ Cypress.Commands.add('loginDigitacao', () => {
         cy.log('Token armazenado com sucesso');
         
         // Retorna o token para uso em outras funções
+        return cy.wrap(token);
+    });
+});
+
+// Comando para fazer login no INSS HML e gerar token
+Cypress.Commands.add('loginInssHml', () => {
+    const apiLoginUrlHml = Cypress.env('apiLoginUrlHml') || 'https://api.hml.nossafintech.com.br';
+    const login = Cypress.env('login') || 'arariwe.consultor';
+    const password = Cypress.env('password') || 'Carbh@280100';
+    const ipUser = Cypress.env('ipUser') || '45.6.130.27';
+    const latitude = Cypress.env('latitude') || '-19.626868774267518';
+    const longitude = Cypress.env('longitude') || '-44.04796943598317';
+    
+    return cy.api({
+        method: 'POST',
+        url: `${apiLoginUrlHml}/Api/V1/User/Login?saveLog=false`,
+        body: {
+            "Login": login,
+            "Password": password,
+            "IpUser": ipUser,
+            "Latitude": parseFloat(latitude),
+            "Longitude": parseFloat(longitude)
+        },
+        headers: {
+            'Accept': 'application/json, text/plain, */*',
+            'Content-Type': 'application/json'
+        }
+    }).then((response) => {
+        expect([200, 204]).to.include(response.status);
+        expect(response.body).to.not.be.null;
+        expect(response.body.access_token).to.not.be.null;
+        expect(response.body.access_token).to.not.be.undefined;
+
+        const token = response.body.access_token;
+        
+        cy.window().then((win) => {
+            win.localStorage.setItem('token', token);
+        });
+        
+        Cypress.env('token', token);
+        
+        let appToken = null;
+        
+        if (response.headers['set-cookie']) {
+            const cookies = Array.isArray(response.headers['set-cookie']) 
+                ? response.headers['set-cookie'] 
+                : [response.headers['set-cookie']];
+            const appTokenMatch = cookies.find(cookie => cookie && cookie.includes('app_token='));
+            if (appTokenMatch) {
+                appToken = appTokenMatch.split('app_token=')[1].split(';')[0];
+                Cypress.env('app_token', appToken);
+            }
+        }
+        
+        cy.getCookies().then((cookies) => {
+            const appTokenCookie = cookies.find(cookie => cookie.name === 'app_token');
+            if (appTokenCookie) {
+                appToken = appTokenCookie.value;
+                Cypress.env('app_token', appToken);
+            }
+        });
+        
         return cy.wrap(token);
     });
 });
