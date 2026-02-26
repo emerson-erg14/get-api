@@ -51,7 +51,7 @@ steps:
   displayName: 'Exibir Configurações'
 
 - script: npm ci --prefer-offline --no-audit
-  displayName: 'Instalar Dependências (Otimizado)'
+  displayName: 'Instalar Dependências'
 
 - script: npx cypress verify
   displayName: 'Verificar Instalação do Cypress'
