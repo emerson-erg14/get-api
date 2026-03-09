@@ -23,6 +23,7 @@ import './apiAutoContratacaoCommands'
 import './apiCreditoPrivadoCommands'
 import './apiListaIndicacoesCommands'
 import './apiInssCommands'
+import './apiOutrosCommands'
 import '@bahmutov/cy-api/support'
 
 // Alternatively you can use CommonJS syntax:

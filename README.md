@@ -14,6 +14,7 @@ Projeto de testes automatizados de API para o sistema Super Simples, incluindo v
   - **Antares**: Filtros, Usuário
   - **Auto Contratação**: Testes de contratação automática
   - **Lista Indicações**: Testes de indicações
+  - **Outros**: Testes que não se encaixam nos outros fluxos específicos
 
 ### ✨ Instalação e Configuração
 -----------------------
@@ -272,6 +273,16 @@ Pipeline configurado em `.azurepipelines/azure-pipelines.yml`:
 | Obter todos status operação | `/Api/V1/OperationStatus/Get-All` | GET | Lista status de operação |
 | Obter todos status indicação | `/Api/V1/IndicationStatus/Get-All` | GET | Lista todos os status de indicação |
 
+#### ⚪ **Módulo Outros** (`cypress/integration/Outros/OutrosTests.spec.js`)
+**Tags:** `@Prod`
+
+Este módulo contém testes que não se encaixam nos outros fluxos específicos do sistema.
+
+| Teste | Endpoint | Método | Descrição |
+|-------|----------|--------|-----------|
+| Login e gerar token | `/Api/V1/User/Login` | POST | Autenticação e geração de token |
+| Atualizar ID UnicoCheck | `/Api/V1/UnicoCheck/Update-Id-Unico` | POST | Atualiza o ID do UnicoCheck com estado do processo (Content-Type: application/json-patch+json) |
+
 ### 📝 **Status Codes Aceitos**
 
 Os testes aceitam os seguintes status codes como válidos:
@@ -344,6 +355,7 @@ super-simples-tests/
   │        │   │   └── Usuario/
   │        │   ├── AutoContratação/
   │        │   ├── Lista Indicacoes/
+  │        │   ├── Outros/
   │        │   └── Swagger/
   │        │
   │        ├── plugins/
@@ -361,6 +373,7 @@ super-simples-tests/
   │        │   ├── apiUsuarioCommands.js
   │        │   ├── apiAutoContratacaoCommands.js
   │        │   ├── apiListaIndicacoesCommands.js
+  │        │   ├── apiOutrosCommands.js
   │        │   ├── headers.js (headers centralizados)
   │        │   ├── commands.js
   │        │   ├── appInsightsCommands.js
