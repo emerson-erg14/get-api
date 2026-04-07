@@ -19,3 +19,19 @@ Cypress.Commands.add('updateIdUnico', (bodyJson) => {
         });
     });
 });
+
+// Comando para simular ofertas INSS Novo
+Cypress.Commands.add('simulateOffersInssNovo', (bodyJson) => {
+    return cy.window().then((win) => {
+        const token = getToken(win);
+        const nemesysUrl = getBaseUrl('nemesys');
+        const headers = getDefaultHeaders(token);
+        
+        return cy.api({
+            method: 'POST',
+            url: `${nemesysUrl}/Api/V1/InssNovo/Simulate-Offers`,
+            body: bodyJson,
+            headers: headers
+        });
+    });
+});

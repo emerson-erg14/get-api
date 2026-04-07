@@ -31,4 +31,24 @@ describe('Testes de API - Outros [@Prod]', () => {
         });
     });
 
+    it('Deve simular ofertas INSS Novo', () => {
+        const cpf = Cypress.env('TEST_CPF') || '00000000000';
+        const birthDate = Cypress.env('TEST_BIRTH_DATE') || '1970-01-01';
+
+        const bodyJson = {
+            "Cpf": cpf,
+            "BirthDate": birthDate,
+            "Amount": null,
+            "InstallmentAmount": 1000,
+            "TermInMonths": "96",
+            "IsComplementaryMargin": false,
+            "TenantId": "teste",
+            "CreatedBy": "teste"
+        };
+        
+        cy.simulateOffersInssNovo(bodyJson).then((response) => {
+            expect(response.status).to.eq(200);
+        });
+    });
+
 });
